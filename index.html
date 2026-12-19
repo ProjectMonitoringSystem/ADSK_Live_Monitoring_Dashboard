@@ -11,7 +11,7 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js" defer></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
   <style id="dynamicPageStyle">
-    @page { size: A4 portrait; margin: 8mm; }
+    @page { size: A4 portrait; margin: 0; }
   </style>
   <style>
     .hindi-doc { font-family: 'Noto Sans Devanagari', sans-serif; }
@@ -35,37 +35,54 @@
         -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
       }
 
-      /* Clean Notice Print (No forced shrink or tiny font) */
+      /* 1. Notice Print: Narrow margin, bigger crisp font, 1-page fit */
       #dedicatedPrintWrapper.notice-print {
-        padding: 4mm 6mm !important;
+        padding: 5mm 8mm !important;
         font-family: 'Noto Sans Devanagari', sans-serif !important;
       }
       #dedicatedPrintWrapper.notice-print #noticeSheetContent {
         box-shadow: none !important; border: none !important;
-        padding: 2mm 4mm !important; max-width: 100% !important; width: 100% !important;
-        font-size: 13.5px !important; line-height: 1.56 !important; color: #000000 !important;
+        padding: 0 !important; max-width: 100% !important; width: 100% !important;
+        font-size: 14.5px !important; line-height: 1.58 !important; color: #000000 !important;
       }
-      #dedicatedPrintWrapper.notice-print #noticeSheetContent h2 { font-size: 18px !important; }
-      #dedicatedPrintWrapper.notice-print #noticeSheetContent .text-\[11\.5px\] { font-size: 12.2px !important; line-height: 1.45 !important; }
+      #dedicatedPrintWrapper.notice-print #noticeSheetContent h2 { font-size: 20px !important; }
+      #dedicatedPrintWrapper.notice-print #noticeSheetContent .text-\[13\.5px\] { font-size: 15px !important; }
+      #dedicatedPrintWrapper.notice-print #noticeSheetContent .text-\[13px\] { font-size: 14.5px !important; }
+      #dedicatedPrintWrapper.notice-print #noticeSheetContent .text-\[11\.5px\] { font-size: 13px !important; line-height: 1.48 !important; }
 
-      /* Landscape Report & Presentation Print */
+      /* 2. Landscape Summary & Detail Print: Zero browser margin, all numbers bold */
       #dedicatedPrintWrapper.landscape-report-print {
         padding: 3mm 5mm !important; font-family: Arial, sans-serif !important;
       }
       #dedicatedPrintWrapper.landscape-report-print .print-sheet-scaler {
         width: 100% !important; transform-origin: top left !important;
       }
+      #dedicatedPrintWrapper.landscape-report-print .clean-print-header {
+        background: #f1f5f9 !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 5px;
+        padding: 4px 10px;
+        text-align: center;
+        margin-bottom: 4px;
+      }
+      #dedicatedPrintWrapper.landscape-report-print .clean-print-header h2 {
+        font-size: 16px !important; font-weight: 800 !important; margin: 0 !important; color: #0f172a !important;
+      }
+      #dedicatedPrintWrapper.landscape-report-print .clean-print-header p {
+        font-size: 10.5px !important; font-weight: 600 !important; margin: 1px 0 0 !important; color: #475569 !important;
+      }
       #dedicatedPrintWrapper.landscape-report-print table {
         width: 100% !important; border-collapse: collapse !important;
-        font-size: 10.5px !important; line-height: 1.22 !important;
+        font-size: 10px !important; line-height: 1.18 !important;
       }
       #dedicatedPrintWrapper.landscape-report-print th,
       #dedicatedPrintWrapper.landscape-report-print td {
-        border: 1px solid #1e293b !important; padding: 3px 5px !important;
+        border: 1px solid #1e293b !important; padding: 2.5px 4px !important;
         color: #000000 !important; white-space: nowrap !important;
+        font-weight: 700 !important;
       }
       #dedicatedPrintWrapper.landscape-report-print thead th {
-        background-color: #e2e8f0 !important; font-weight: 700 !important;
+        background-color: #e2e8f0 !important; font-weight: 800 !important;
       }
       #dedicatedPrintWrapper.landscape-report-print tr.bg-slate-200 td {
         background-color: #cbd5e1 !important; font-weight: 800 !important;
@@ -76,21 +93,21 @@
       #dedicatedPrintWrapper.detail-print thead { display: table-header-group; }
       #dedicatedPrintWrapper.detail-print tr { break-inside: avoid; page-break-inside: avoid; }
 
-      /* Presentation Slide Styles */
+      /* 3. Presentation Slides */
       .pres-slide {
         page-break-after: always; break-after: page;
-        padding: 5mm 7mm; box-sizing: border-box; width: 100%;
+        padding: 4mm 6mm; box-sizing: border-box; width: 100%;
         font-family: Arial, sans-serif; background: #ffffff;
       }
       .pres-slide:last-child { page-break-after: auto; break-after: auto; }
       .pres-banner {
         background: linear-gradient(90deg, #1e1b4b 0%, #1e3a8a 60%, #0f172a 100%) !important;
-        color: #ffffff !important; padding: 8px 14px; border-radius: 6px;
-        display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
+        color: #ffffff !important; padding: 7px 14px; border-radius: 6px;
+        display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
       }
       .pres-sec-title {
         font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px;
-        color: #1e293b; margin: 8px 0 4px; padding-left: 6px; border-left: 3px solid #1e3a8a;
+        color: #1e293b; margin: 7px 0 4px; padding-left: 6px; border-left: 3px solid #1e3a8a;
       }
       .pres-grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
       .pres-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
@@ -845,9 +862,8 @@
           </div>
           <div class="mt-4 flex justify-end">
             <div class="text-center min-w-[230px] leading-[1.42]">
-              <p class="font-bold mb-6">भवदीय,</p>
-              <p class="font-semibold">(हस्ताक्षर एवं सील)</p>
-              <p class="font-bold text-[13.5px]">सरपंच</p>
+              <p class="font-semibold pt-6">(हस्ताक्षर एवं सील)</p>
+              <p class="font-bold text-[14px]">सरपंच</p>
               <p>ग्राम पंचायत: <span id="docSignGp" class="font-bold"></span></p>
               <p>विकासखंड: <span id="docSignBlock" class="font-semibold"></span> &nbsp;&nbsp; जिला: <span id="docSignDistrict" class="font-semibold"></span></p>
             </div>
@@ -1316,14 +1332,14 @@
     function printLandscapeContainer_(titleText, subText, containerId, opts = {}) {
       const repeatHeader = !!opts.repeatHeader;
       const html = document.getElementById(containerId).innerHTML;
-      document.getElementById('dynamicPageStyle').innerHTML = `@page { size: A4 landscape; margin: 5mm; }`;
+      document.getElementById('dynamicPageStyle').innerHTML = `@page { size: A4 landscape; margin: 0; }`;
       const w = document.getElementById('dedicatedPrintWrapper');
       w.className = 'hidden landscape-report-print' + (repeatHeader ? ' detail-print' : ' summary-print');
       w.innerHTML = `
         <div class="print-sheet-scaler" id="printSheetScaler">
-          <div style="text-align:center; margin-bottom:4px;">
-            <h2 style="font-size:15px; font-weight:800; margin:0; color:#0f172a;">${escapeHtml(titleText)}</h2>
-            <p style="font-size:10px; color:#334155; margin:1px 0 0;">${escapeHtml(subText)} | Printed: ${new Date().toLocaleDateString('en-IN')}</p>
+          <div class="clean-print-header">
+            <h2>${escapeHtml(titleText)}</h2>
+            <p>${escapeHtml(subText)} | Printed: ${new Date().toLocaleDateString('en-IN')}</p>
           </div>
           ${html}
         </div>`;
@@ -1331,15 +1347,18 @@
       setTimeout(() => {
         const scaler = document.getElementById('printSheetScaler');
         if (scaler && !repeatHeader) {
-          const targetPx = 690, actualPx = scaler.scrollHeight;
-          if (actualPx > targetPx) scaler.style.zoom = String(Math.max(0.66, Math.min(1, Number((targetPx / actualPx).toFixed(3)))));
+          const targetPx = 740;
+          const actualPx = scaler.scrollHeight;
+          if (actualPx > targetPx) {
+            scaler.style.zoom = String(Math.max(0.58, Math.min(0.96, Number((targetPx / actualPx).toFixed(3)))));
+          }
         }
         window.print();
         setTimeout(() => {
           w.innerHTML = '';
-          document.getElementById('dynamicPageStyle').innerHTML = `@page { size: A4 portrait; margin: 8mm; }`;
+          document.getElementById('dynamicPageStyle').innerHTML = `@page { size: A4 portrait; margin: 0; }`;
         }, 500);
-      }, 150);
+      }, 180);
     }
 
     function printSnapshotLandscapePDF() { printLandscapeContainer_('ADSK REPORT - PHASE 1 TO 5', 'Chhattisgarh', 'snapshotTableContainer'); }
@@ -1348,173 +1367,172 @@
     function printEDistrictLandscapePDF() { printLandscapeContainer_(document.getElementById('edistSummaryTitle').textContent, 'Chhattisgarh', 'edistSummaryTableContainer'); }
     function printEDistrictDetailLandscapePDF() { printLandscapeContainer_('E-District MIS — Detailed Records Report', `Chhattisgarh | ID: ${document.getElementById('edistIdStatusFilter').value} | Status: ${document.getElementById('edistActStatusFilter').value}`, 'edistDetailTableContainer', { repeatHeader: true }); }
 
-    /* Helper: Render Extra Colour Charts Offscreen for 8-Slide Presentation PDF */
     function buildExtraPresentationCharts_(snapList, matmTotal, matmOrdered, matmPending, matmOther) {
       let geoImg = '', matmImg = '';
       if (typeof Chart === 'undefined') return { geoImg, matmImg };
+      try {
+        const topGeo = [...snapList].sort((a, b) => (b.activeVle + b.inactiveVle) - (a.activeVle + a.inactiveVle)).slice(0, 14);
+        const cGeo = document.getElementById('presGeoChartCanvas');
+        if (cGeo && topGeo.length) {
+          if (presGeoChartInst) { presGeoChartInst.destroy(); presGeoChartInst = null; }
+          presGeoChartInst = new Chart(cGeo.getContext('2d'), {
+            type: 'bar',
+            data: {
+              labels: topGeo.map(x => x.name),
+              datasets: [
+                { label: 'Active VLEs', data: topGeo.map(x => x.activeVle), backgroundColor: '#059669', borderRadius: 3 },
+                { label: 'Inactive VLEs', data: topGeo.map(x => x.inactiveVle), backgroundColor: '#e11d48', borderRadius: 3 },
+                { label: 'MoU Completed', data: topGeo.map(x => x.mouCompleted), backgroundColor: '#4f46e5', borderRadius: 3 }
+              ]
+            },
+            options: { responsive: false, animation: false, plugins: { legend: { position: 'top' } }, scales: { y: { beginAtZero: true } } }
+          });
+          geoImg = cGeo.toBase64Image();
+        }
+      } catch (e) { console.warn('Geo chart error:', e); }
 
-      const topGeo = [...snapList].sort((a, b) => (b.activeVle + b.inactiveVle) - (a.activeVle + a.inactiveVle)).slice(0, 14);
-      const cGeo = document.getElementById('presGeoChartCanvas');
-      if (cGeo) {
-        if (presGeoChartInst) presGeoChartInst.destroy();
-        presGeoChartInst = new Chart(cGeo.getContext('2d'), {
-          type: 'bar',
-          data: {
-            labels: topGeo.map(x => x.name),
-            datasets: [
-              { label: 'Active VLEs', data: topGeo.map(x => x.activeVle), backgroundColor: '#059669', borderRadius: 3 },
-              { label: 'Inactive VLEs', data: topGeo.map(x => x.inactiveVle), backgroundColor: '#e11d48', borderRadius: 3 },
-              { label: 'MoU Completed', data: topGeo.map(x => x.mouCompleted), backgroundColor: '#4f46e5', borderRadius: 3 }
-            ]
-          },
-          options: { responsive: false, animation: false, plugins: { legend: { position: 'top', labels: { font: { size: 13, weight: 'bold' } } } }, scales: { x: { ticks: { font: { size: 11, weight: 'bold' } } }, y: { beginAtZero: true } } }
-        });
-        geoImg = cGeo.toBase64Image();
-      }
-
-      const cMatm = document.getElementById('presMatmChartCanvas');
-      if (cMatm) {
-        if (presMatmChartInst) presMatmChartInst.destroy();
-        presMatmChartInst = new Chart(cMatm.getContext('2d'), {
-          type: 'bar',
-          data: {
-            labels: ['Total Mapped GPs', 'Ordered / Completed / Deployed', 'Pending / Not Ordered', 'Other / In-Process'],
-            datasets: [{
-              label: 'Micro ATM Count',
-              data: [matmTotal, matmOrdered, matmPending, matmOther],
-              backgroundColor: ['#3730a3', '#059669', '#d97706', '#64748b'],
-              borderRadius: 8,
-              barThickness: 72
-            }]
-          },
-          options: { responsive: false, animation: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { font: { size: 13, weight: 'bold' } } }, y: { beginAtZero: true } } }
-        });
-        matmImg = cMatm.toBase64Image();
-      }
+      try {
+        const cMatm = document.getElementById('presMatmChartCanvas');
+        if (cMatm) {
+          if (presMatmChartInst) { presMatmChartInst.destroy(); presMatmChartInst = null; }
+          presMatmChartInst = new Chart(cMatm.getContext('2d'), {
+            type: 'bar',
+            data: {
+              labels: ['Total Mapped GPs', 'Ordered / Deployed', 'Pending / Not Ordered', 'Other / In-Process'],
+              datasets: [{
+                label: 'Micro ATM Count',
+                data: [matmTotal, matmOrdered, matmPending, matmOther],
+                backgroundColor: ['#3730a3', '#059669', '#d97706', '#64748b'],
+                borderRadius: 8, barThickness: 72
+              }]
+            },
+            options: { responsive: false, animation: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+          });
+          matmImg = cMatm.toBase64Image();
+        }
+      } catch (e) { console.warn('MATM chart error:', e); }
       return { geoImg, matmImg };
     }
 
-    /* 8-SLIDE SINGLE PRESENTATION PDF (FRONT ANALYTICAL KPI DECK + ALL SUMMARY SHEETS + COLOUR CHARTS) */
     function printFullPresentationPDF() {
-      if (dirtyTabs.overview) { renderSnapshotReport(); renderTrendChart(); dirtyTabs.overview = false; }
-      if (dirtyTabs.matm) { renderMicroAtmTab(); dirtyTabs.matm = false; }
-      if (dirtyTabs.edist) { renderEDistrictTab(); dirtyTabs.edist = false; }
+      try {
+        if (dirtyTabs.overview) { renderSnapshotReport(); renderTrendChart(); dirtyTabs.overview = false; }
+        if (dirtyTabs.matm) { renderMicroAtmTab(); dirtyTabs.matm = false; }
+        if (dirtyTabs.edist) { renderEDistrictTab(); dirtyTabs.edist = false; }
+      } catch (e) { console.warn('Pre-render warning:', e); }
 
       setTimeout(() => {
-        const g = (id) => (document.getElementById(id)?.textContent || '').trim();
-        const num = (id) => Number(g(id).replace(/[^0-9.-]/g, '')) || 0;
+        try {
+          const g = (id) => (document.getElementById(id)?.textContent || '').trim();
+          const num = (id) => Number(g(id).replace(/[^0-9.-]/g, '')) || 0;
 
-        const { list: snapList } = buildSnapshotRows();
-        const { geoImg, matmImg } = buildExtraPresentationCharts_(
-          snapList, num('matmKpiTotal'), num('matmKpiOrdered'), num('matmKpiPending'), num('matmKpiOther')
-        );
+          const { list: snapList } = buildSnapshotRows();
+          const { geoImg, matmImg } = buildExtraPresentationCharts_(
+            snapList, num('matmKpiTotal'), num('matmKpiOrdered'), num('matmKpiPending'), num('matmKpiOther')
+          );
 
-        const trendImg = trendChartInstance ? trendChartInstance.toBase64Image() : '';
-        const edIdImg = edistIdChartInst ? edistIdChartInst.toBase64Image() : '';
-        const edActImg = edistActChartInst ? edistActChartInst.toBase64Image() : '';
-        const edTopImg = edistTopBarChartInst ? edistTopBarChartInst.toBase64Image() : '';
-        const printedDate = new Date().toLocaleDateString('en-IN');
+          const safeImg = (inst) => { try { return inst ? inst.toBase64Image() : ''; } catch (e) { return ''; } };
+          const trendImg = safeImg(trendChartInstance);
+          const edIdImg = safeImg(edistIdChartInst);
+          const edActImg = safeImg(edistActChartInst);
+          const edTopImg = safeImg(edistTopBarChartInst);
+          const printedDate = new Date().toLocaleDateString('en-IN');
 
-        const snapHtml = document.getElementById('snapshotTableContainer').innerHTML;
-        const matmHtml = document.getElementById('matmSummaryTableContainer').innerHTML;
-        const edistHtml = document.getElementById('edistSummaryTableContainer').innerHTML;
+          const snapHtml = document.getElementById('snapshotTableContainer').innerHTML;
+          const matmHtml = document.getElementById('matmSummaryTableContainer').innerHTML;
+          const edistHtml = document.getElementById('edistSummaryTableContainer').innerHTML;
 
-        document.getElementById('dynamicPageStyle').innerHTML = `@page { size: A4 landscape; margin: 4mm; }`;
-        const w = document.getElementById('dedicatedPrintWrapper');
-        w.className = 'hidden landscape-report-print summary-print';
-        w.innerHTML = `
-          <!-- SLIDE 1: FRONT ANALYTICAL KPI DASHBOARD -->
-          <div class="pres-slide">
-            <div class="pres-banner">
-              <div><div style="font-size:17px;font-weight:800;">Atal Digital Suvidha Kendra — Executive Analytical Overview</div><div style="font-size:10px;opacity:0.9;">Chhattisgarh | Phase 1 to 5 Consolidated KPI Deck</div></div>
-              <div style="font-size:11px;font-weight:800;background:#fbbf24;color:#0f172a;padding:4px 12px;border-radius:4px;">${printedDate}</div>
+          document.getElementById('dynamicPageStyle').innerHTML = `@page { size: A4 landscape; margin: 0; }`;
+          const w = document.getElementById('dedicatedPrintWrapper');
+          w.className = 'hidden landscape-report-print summary-print';
+          w.innerHTML = `
+            <div class="pres-slide">
+              <div class="pres-banner">
+                <div><div style="font-size:17px;font-weight:800;">Atal Digital Suvidha Kendra — Executive Analytical Overview</div><div style="font-size:10px;opacity:0.9;">Chhattisgarh | Phase 1 to 5 Consolidated KPI Deck</div></div>
+                <div style="font-size:11px;font-weight:800;background:#fbbf24;color:#0f172a;padding:4px 12px;border-radius:4px;">${printedDate}</div>
+              </div>
+              <div class="pres-sec-title">1. Overall ADSK Performance Summary (${escapeHtml(g('kpiPeriodLabel1'))})</div>
+              <div class="pres-grid-6">
+                <div class="pres-card" style="background:#f8fafc!important;border-color:#cbd5e1;"><div class="lbl" style="color:#475569;">Total Mapped GPs</div><div class="val" style="color:#0f172a;">${g('kpiTotalGPs')}</div><div class="sub" style="color:#64748b;">VLEs Registered</div></div>
+                <div class="pres-card" style="background:#eef2ff!important;border-color:#c7d2fe;"><div class="lbl" style="color:#3730a3;">MoU Completed</div><div class="val" style="color:#3730a3;">${g('kpiMouDone')}</div><div class="sub" style="color:#4f46e5;">${escapeHtml(g('kpiMouPct'))}</div></div>
+                <div class="pres-card" style="background:#ecfdf5!important;border-color:#a7f3d0;"><div class="lbl" style="color:#065f46;">Active VLEs</div><div class="val" style="color:#059669;">${g('kpiActive')}</div><div class="sub" style="color:#047857;">${escapeHtml(g('kpiActivePct'))}</div></div>
+                <div class="pres-card" style="background:#fff1f2!important;border-color:#fecdd3;"><div class="lbl" style="color:#be123c;">Last 3 Months Inactive</div><div class="val" style="color:#e11d48;">${g('kpiInactive3M')}</div><div class="sub" style="color:#be123c;">Notice Tracking</div></div>
+                <div class="pres-card" style="background:#eff6ff!important;border-color:#bfdbfe;"><div class="lbl" style="color:#1e40af;">Total Transactions</div><div class="val" style="color:#1d4ed8;">${g('kpiTx')}</div><div class="sub" style="color:#2563eb;">${escapeHtml(g('kpiPeriodLabel1'))}</div></div>
+                <div class="pres-card" style="background:#fffbeb!important;border-color:#fde68a;"><div class="lbl" style="color:#92400e;">Total Amount</div><div class="val" style="color:#d97706;font-size:13.5px;">${g('kpiAmt')}</div><div class="sub" style="color:#b45309;">${escapeHtml(g('kpiAmtCr'))}</div></div>
+              </div>
+              <div class="pres-sec-title" style="border-left-color:#e11d48;">2. Sarpanch &amp; Notice Tracking Status</div>
+              <div class="pres-grid-4">
+                <div class="pres-card" style="background:#fffbeb!important;border-color:#fcd34d;"><div class="lbl" style="color:#92400e;">Total Last 3-Month Inactive GPs</div><div class="val" style="color:#451a03;">${g('trackTotalInactive')}</div><div class="sub" style="color:#b45309;">Period: ${escapeHtml(g('last3MonthsNames'))}</div></div>
+                <div class="pres-card" style="background:#eff6ff!important;border-color:#93c5fd;"><div class="lbl" style="color:#1e40af;">Notices Generated / Downloaded</div><div class="val" style="color:#1e3a8a;">${g('trackNoticeDownloaded')}</div><div class="sub" style="color:#1d4ed8;">Auto-logged in Tracking Sheet</div></div>
+                <div class="pres-card" style="background:#fff1f2!important;border-color:#fda4af;"><div class="lbl" style="color:#9f1239;">Overdue (&gt;30 Days Pending)</div><div class="val" style="color:#be123c;">${g('trackOverdue30')}</div><div class="sub" style="color:#e11d48;">Notice issued, Pawati overdue</div></div>
+                <div class="pres-card" style="background:#ecfdf5!important;border-color:#6ee7b7;"><div class="lbl" style="color:#065f46;">Seal &amp; Sign Pawati Uploaded</div><div class="val" style="color:#064e3b;">${g('trackPawatiUploaded')}</div><div class="sub" style="color:#047857;">Sarpanch &amp; VLE Signed</div></div>
+              </div>
+              <div class="pres-sec-title" style="border-left-color:#d97706;">3. Micro ATM Order Status (Column J)</div>
+              <div class="pres-grid-4">
+                <div class="pres-card" style="background:#eef2ff!important;border-color:#a5b4fc;"><div class="lbl" style="color:#3730a3;">Total Mapped GPs</div><div class="val" style="color:#1e1b4b;">${g('matmKpiTotal')}</div><div class="sub" style="color:#4338ca;">From Micro ATM Order Report</div></div>
+                <div class="pres-card" style="background:#ecfdf5!important;border-color:#6ee7b7;"><div class="lbl" style="color:#065f46;">Ordered / Completed / Deployed</div><div class="val" style="color:#065f46;">${g('matmKpiOrdered')}</div><div class="sub" style="color:#047857;">${escapeHtml(g('matmKpiOrderedPct'))}</div></div>
+                <div class="pres-card" style="background:#fffbeb!important;border-color:#fcd34d;"><div class="lbl" style="color:#92400e;">Pending / Not Ordered</div><div class="val" style="color:#78350f;">${g('matmKpiPending')}</div><div class="sub" style="color:#b45309;">${escapeHtml(g('matmKpiPendingPct'))}</div></div>
+                <div class="pres-card" style="background:#f1f5f9!important;border-color:#cbd5e1;"><div class="lbl" style="color:#334155;">Other / In-Process Status</div><div class="val" style="color:#0f172a;">${g('matmKpiOther')}</div><div class="sub" style="color:#64748b;">Additional Status Categories</div></div>
+              </div>
+              <div class="pres-sec-title" style="border-left-color:#0891b2;">4. E-District MIS Performance (FY 2026-27)</div>
+              <div class="pres-grid-5">
+                <div class="pres-card" style="background:#f8fafc!important;border-color:#cbd5e1;"><div class="lbl" style="color:#475569;">Total ADSK Records</div><div class="val" style="color:#0f172a;">${g('edistKpiTotal')}</div><div class="sub" style="color:#64748b;">From E-District MIS</div></div>
+                <div class="pres-card" style="background:#ecfeff!important;border-color:#a5f3fc;"><div class="lbl" style="color:#155e75;">E-District ID Created</div><div class="val" style="color:#083344;">${g('edistKpiIdCreated')}</div><div class="sub" style="color:#0e7490;">${escapeHtml(g('edistKpiIdCreatedPct'))}</div></div>
+                <div class="pres-card" style="background:#ecfdf5!important;border-color:#a7f3d0;"><div class="lbl" style="color:#065f46;">Active in E-District</div><div class="val" style="color:#064e3b;">${g('edistKpiActive')}</div><div class="sub" style="color:#047857;">${escapeHtml(g('edistKpiActivePct'))}</div></div>
+                <div class="pres-card" style="background:#eef2ff!important;border-color:#c7d2fe;"><div class="lbl" style="color:#3730a3;">Total Txn FY 2026-27</div><div class="val" style="color:#1e1b4b;">${g('edistKpiTxn')}</div><div class="sub" style="color:#4338ca;">${escapeHtml(g('edistKpiAvgTxn'))}</div></div>
+                <div class="pres-card" style="background:#fffbeb!important;border-color:#fde68a;"><div class="lbl" style="color:#92400e;">Total Amount FY 2026-27</div><div class="val" style="color:#78350f;font-size:14.5px;">${g('edistKpiAmt')}</div><div class="sub" style="color:#b45309;">${escapeHtml(g('edistKpiAmtCr'))}</div></div>
+              </div>
             </div>
-            <div class="pres-sec-title">1. Overall ADSK Performance Summary (${escapeHtml(g('kpiPeriodLabel1'))})</div>
-            <div class="pres-grid-6">
-              <div class="pres-card" style="background:#f8fafc!important;border-color:#cbd5e1;"><div class="lbl" style="color:#475569;">Total Mapped GPs</div><div class="val" style="color:#0f172a;">${g('kpiTotalGPs')}</div><div class="sub" style="color:#64748b;">VLEs Registered</div></div>
-              <div class="pres-card" style="background:#eef2ff!important;border-color:#c7d2fe;"><div class="lbl" style="color:#3730a3;">MoU Completed</div><div class="val" style="color:#3730a3;">${g('kpiMouDone')}</div><div class="sub" style="color:#4f46e5;">${escapeHtml(g('kpiMouPct'))}</div></div>
-              <div class="pres-card" style="background:#ecfdf5!important;border-color:#a7f3d0;"><div class="lbl" style="color:#065f46;">Active VLEs</div><div class="val" style="color:#059669;">${g('kpiActive')}</div><div class="sub" style="color:#047857;">${escapeHtml(g('kpiActivePct'))}</div></div>
-              <div class="pres-card" style="background:#fff1f2!important;border-color:#fecdd3;"><div class="lbl" style="color:#be123c;">Last 3 Months Inactive</div><div class="val" style="color:#e11d48;">${g('kpiInactive3M')}</div><div class="sub" style="color:#be123c;">Notice Tracking</div></div>
-              <div class="pres-card" style="background:#eff6ff!important;border-color:#bfdbfe;"><div class="lbl" style="color:#1e40af;">Total Transactions</div><div class="val" style="color:#1d4ed8;">${g('kpiTx')}</div><div class="sub" style="color:#2563eb;">${escapeHtml(g('kpiPeriodLabel1'))}</div></div>
-              <div class="pres-card" style="background:#fffbeb!important;border-color:#fde68a;"><div class="lbl" style="color:#92400e;">Total Amount</div><div class="val" style="color:#d97706;font-size:13.5px;">${g('kpiAmt')}</div><div class="sub" style="color:#b45309;">${escapeHtml(g('kpiAmtCr'))}</div></div>
+
+            <div class="pres-slide">
+              <div class="pres-banner"><div><div style="font-size:16px;font-weight:800;">ADSK Report — Phase 1 to 5 (Consolidated Summary Table)</div><div style="font-size:10px;opacity:0.85;">Chhattisgarh</div></div><div style="font-size:11px;font-weight:700;">${printedDate}</div></div>
+              <div style="zoom:0.72;">${snapHtml}</div>
             </div>
-            <div class="pres-sec-title" style="border-left-color:#e11d48;">2. Sarpanch &amp; Notice Tracking Status</div>
-            <div class="pres-grid-4">
-              <div class="pres-card" style="background:#fffbeb!important;border-color:#fcd34d;"><div class="lbl" style="color:#92400e;">Total Last 3-Month Inactive GPs</div><div class="val" style="color:#451a03;">${g('trackTotalInactive')}</div><div class="sub" style="color:#b45309;">Period: ${escapeHtml(g('last3MonthsNames'))}</div></div>
-              <div class="pres-card" style="background:#eff6ff!important;border-color:#93c5fd;"><div class="lbl" style="color:#1e40af;">Notices Generated / Downloaded</div><div class="val" style="color:#1e3a8a;">${g('trackNoticeDownloaded')}</div><div class="sub" style="color:#1d4ed8;">Auto-logged in Tracking Sheet</div></div>
-              <div class="pres-card" style="background:#fff1f2!important;border-color:#fda4af;"><div class="lbl" style="color:#9f1239;">Overdue (&gt;30 Days Pending)</div><div class="val" style="color:#be123c;">${g('trackOverdue30')}</div><div class="sub" style="color:#e11d48;">Notice issued, Pawati overdue</div></div>
-              <div class="pres-card" style="background:#ecfdf5!important;border-color:#6ee7b7;"><div class="lbl" style="color:#065f46;">Seal &amp; Sign Pawati Uploaded</div><div class="val" style="color:#064e3b;">${g('trackPawatiUploaded')}</div><div class="sub" style="color:#047857;">Sarpanch &amp; VLE Signed</div></div>
+
+            <div class="pres-slide">
+              <div class="pres-banner"><div><div style="font-size:16px;font-weight:800;">Month-on-Month Transaction &amp; Active VLE Trend</div><div style="font-size:10px;opacity:0.85;">Chhattisgarh</div></div><div style="font-size:11px;font-weight:700;">${printedDate}</div></div>
+              <div style="text-align:center;margin-top:12px;">${trendImg ? `<img src="${trendImg}" style="max-width:96%;max-height:155mm;margin:auto;" />` : '<p>No trend chart available</p>'}</div>
             </div>
-            <div class="pres-sec-title" style="border-left-color:#d97706;">3. Micro ATM Order Status (Column J)</div>
-            <div class="pres-grid-4">
-              <div class="pres-card" style="background:#eef2ff!important;border-color:#a5b4fc;"><div class="lbl" style="color:#3730a3;">Total Mapped GPs</div><div class="val" style="color:#1e1b4b;">${g('matmKpiTotal')}</div><div class="sub" style="color:#4338ca;">From Micro ATM Order Report</div></div>
-              <div class="pres-card" style="background:#ecfdf5!important;border-color:#6ee7b7;"><div class="lbl" style="color:#065f46;">Ordered / Completed / Deployed</div><div class="val" style="color:#065f46;">${g('matmKpiOrdered')}</div><div class="sub" style="color:#047857;">${escapeHtml(g('matmKpiOrderedPct'))}</div></div>
-              <div class="pres-card" style="background:#fffbeb!important;border-color:#fcd34d;"><div class="lbl" style="color:#92400e;">Pending / Not Ordered</div><div class="val" style="color:#78350f;">${g('matmKpiPending')}</div><div class="sub" style="color:#b45309;">${escapeHtml(g('matmKpiPendingPct'))}</div></div>
-              <div class="pres-card" style="background:#f1f5f9!important;border-color:#cbd5e1;"><div class="lbl" style="color:#334155;">Other / In-Process Status</div><div class="val" style="color:#0f172a;">${g('matmKpiOther')}</div><div class="sub" style="color:#64748b;">Additional Status Categories</div></div>
+
+            <div class="pres-slide">
+              <div class="pres-banner"><div><div style="font-size:16px;font-weight:800;">Active VLE vs Inactive VLE &amp; MoU Completion (Top Areas)</div><div style="font-size:10px;opacity:0.85;">Chhattisgarh</div></div><div style="font-size:11px;font-weight:700;">${printedDate}</div></div>
+              <div style="text-align:center;margin-top:12px;">${geoImg ? `<img src="${geoImg}" style="max-width:96%;max-height:155mm;margin:auto;" />` : '<p>No chart available</p>'}</div>
             </div>
-            <div class="pres-sec-title" style="border-left-color:#0891b2;">4. E-District MIS Performance (FY 2026-27)</div>
-            <div class="pres-grid-5">
-              <div class="pres-card" style="background:#f8fafc!important;border-color:#cbd5e1;"><div class="lbl" style="color:#475569;">Total ADSK Records</div><div class="val" style="color:#0f172a;">${g('edistKpiTotal')}</div><div class="sub" style="color:#64748b;">From E-District MIS</div></div>
-              <div class="pres-card" style="background:#ecfeff!important;border-color:#a5f3fc;"><div class="lbl" style="color:#155e75;">E-District ID Created</div><div class="val" style="color:#083344;">${g('edistKpiIdCreated')}</div><div class="sub" style="color:#0e7490;">${escapeHtml(g('edistKpiIdCreatedPct'))}</div></div>
-              <div class="pres-card" style="background:#ecfdf5!important;border-color:#a7f3d0;"><div class="lbl" style="color:#065f46;">Active in E-District</div><div class="val" style="color:#064e3b;">${g('edistKpiActive')}</div><div class="sub" style="color:#047857;">${escapeHtml(g('edistKpiActivePct'))}</div></div>
-              <div class="pres-card" style="background:#eef2ff!important;border-color:#c7d2fe;"><div class="lbl" style="color:#3730a3;">Total Txn FY 2026-27</div><div class="val" style="color:#1e1b4b;">${g('edistKpiTxn')}</div><div class="sub" style="color:#4338ca;">${escapeHtml(g('edistKpiAvgTxn'))}</div></div>
-              <div class="pres-card" style="background:#fffbeb!important;border-color:#fde68a;"><div class="lbl" style="color:#92400e;">Total Amount FY 2026-27</div><div class="val" style="color:#78350f;font-size:14.5px;">${g('edistKpiAmt')}</div><div class="sub" style="color:#b45309;">${escapeHtml(g('edistKpiAmtCr'))}</div></div>
+
+            <div class="pres-slide">
+              <div class="pres-banner"><div><div style="font-size:16px;font-weight:800;">${escapeHtml(g('matmSummaryTitle'))}</div><div style="font-size:10px;opacity:0.85;">Chhattisgarh</div></div><div style="font-size:11px;font-weight:700;">Total: ${g('matmKpiTotal')}</div></div>
+              <div style="zoom:0.72;">${matmHtml}</div>
             </div>
-          </div>
 
-          <!-- SLIDE 2: ADSK PHASE 1-5 SUMMARY TABLE -->
-          <div class="pres-slide">
-            <div class="pres-banner"><div><div style="font-size:16px;font-weight:800;">ADSK Report — Phase 1 to 5 (Consolidated Summary Table)</div><div style="font-size:10px;opacity:0.85;">Chhattisgarh</div></div><div style="font-size:11px;font-weight:700;">${printedDate}</div></div>
-            <div style="zoom:0.76;">${snapHtml}</div>
-          </div>
-
-          <!-- SLIDE 3: TREND VISUAL -->
-          <div class="pres-slide">
-            <div class="pres-banner"><div><div style="font-size:16px;font-weight:800;">Month-on-Month Transaction &amp; Active VLE Trend</div><div style="font-size:10px;opacity:0.85;">Chhattisgarh</div></div><div style="font-size:11px;font-weight:700;">${printedDate}</div></div>
-            <div style="text-align:center;margin-top:12px;">${trendImg ? `<img src="${trendImg}" style="max-width:96%;max-height:155mm;margin:auto;" />` : '<p>No trend chart available</p>'}</div>
-          </div>
-
-          <!-- SLIDE 4: ACTIVE VS INACTIVE & MoU COMPARISON GRAPH -->
-          <div class="pres-slide">
-            <div class="pres-banner"><div><div style="font-size:16px;font-weight:800;">Active VLE vs Inactive VLE &amp; MoU Completion (Top Areas)</div><div style="font-size:10px;opacity:0.85;">Chhattisgarh</div></div><div style="font-size:11px;font-weight:700;">${printedDate}</div></div>
-            <div style="text-align:center;margin-top:12px;">${geoImg ? `<img src="${geoImg}" style="max-width:96%;max-height:155mm;margin:auto;" />` : '<p>No chart available</p>'}</div>
-          </div>
-
-          <!-- SLIDE 5: MICRO ATM SUMMARY TABLE -->
-          <div class="pres-slide">
-            <div class="pres-banner"><div><div style="font-size:16px;font-weight:800;">${escapeHtml(g('matmSummaryTitle'))}</div><div style="font-size:10px;opacity:0.85;">Chhattisgarh</div></div><div style="font-size:11px;font-weight:700;">Total: ${g('matmKpiTotal')}</div></div>
-            <div style="zoom:0.78;">${matmHtml}</div>
-          </div>
-
-          <!-- SLIDE 6: MICRO ATM STATUS GRAPH -->
-          <div class="pres-slide">
-            <div class="pres-banner"><div><div style="font-size:16px;font-weight:800;">Micro ATM Order Status — Visual Breakdown</div><div style="font-size:10px;opacity:0.85;">Chhattisgarh</div></div><div style="font-size:11px;font-weight:700;">${printedDate}</div></div>
-            <div style="text-align:center;margin-top:12px;">${matmImg ? `<img src="${matmImg}" style="max-width:96%;max-height:155mm;margin:auto;" />` : '<p>No chart available</p>'}</div>
-          </div>
-
-          <!-- SLIDE 7: E-DISTRICT VISUALS -->
-          <div class="pres-slide">
-            <div class="pres-banner"><div><div style="font-size:16px;font-weight:800;">E-District MIS — Visual Analytics (FY 2026-27)</div><div style="font-size:10px;opacity:0.85;">Chhattisgarh</div></div><div style="font-size:11px;font-weight:700;">${printedDate}</div></div>
-            <div class="pres-charts-3" style="margin-top:14px;">
-              <div class="pres-chart-box"><div style="font-size:12px;font-weight:700;margin-bottom:8px;">ID Creation Status Distribution</div>${edIdImg ? `<img src="${edIdImg}" style="width:100%;max-height:125mm;object-fit:contain;" />` : ''}</div>
-              <div class="pres-chart-box"><div style="font-size:12px;font-weight:700;margin-bottom:8px;">Active vs Inactive in E-District</div>${edActImg ? `<img src="${edActImg}" style="width:100%;max-height:125mm;object-fit:contain;" />` : ''}</div>
-              <div class="pres-chart-box"><div style="font-size:12px;font-weight:700;margin-bottom:8px;">Top Areas by FY 2026-27 Txn</div>${edTopImg ? `<img src="${edTopImg}" style="width:100%;max-height:125mm;object-fit:contain;" />` : ''}</div>
+            <div class="pres-slide">
+              <div class="pres-banner"><div><div style="font-size:16px;font-weight:800;">Micro ATM Order Status — Visual Breakdown</div><div style="font-size:10px;opacity:0.85;">Chhattisgarh</div></div><div style="font-size:11px;font-weight:700;">${printedDate}</div></div>
+              <div style="text-align:center;margin-top:12px;">${matmImg ? `<img src="${matmImg}" style="max-width:96%;max-height:155mm;margin:auto;" />` : '<p>No chart available</p>'}</div>
             </div>
-          </div>
 
-          <!-- SLIDE 8: E-DISTRICT SUMMARY TABLE -->
-          <div class="pres-slide">
-            <div class="pres-banner"><div><div style="font-size:16px;font-weight:800;">${escapeHtml(g('edistSummaryTitle'))}</div><div style="font-size:10px;opacity:0.85;">Chhattisgarh</div></div><div style="font-size:11px;font-weight:700;">${printedDate}</div></div>
-            <div style="zoom:0.76;">${edistHtml}</div>
-          </div>`;
+            <div class="pres-slide">
+              <div class="pres-banner"><div><div style="font-size:16px;font-weight:800;">E-District MIS — Visual Analytics (FY 2026-27)</div><div style="font-size:10px;opacity:0.85;">Chhattisgarh</div></div><div style="font-size:11px;font-weight:700;">${printedDate}</div></div>
+              <div class="pres-charts-3" style="margin-top:14px;">
+                <div class="pres-chart-box"><div style="font-size:12px;font-weight:700;margin-bottom:8px;">ID Creation Status Distribution</div>${edIdImg ? `<img src="${edIdImg}" style="width:100%;max-height:125mm;object-fit:contain;" />` : ''}</div>
+                <div class="pres-chart-box"><div style="font-size:12px;font-weight:700;margin-bottom:8px;">Active vs Inactive in E-District</div>${edActImg ? `<img src="${edActImg}" style="width:100%;max-height:125mm;object-fit:contain;" />` : ''}</div>
+                <div class="pres-chart-box"><div style="font-size:12px;font-weight:700;margin-bottom:8px;">Top Areas by FY 2026-27 Txn</div>${edTopImg ? `<img src="${edTopImg}" style="width:100%;max-height:125mm;object-fit:contain;" />` : ''}</div>
+              </div>
+            </div>
 
-        setTimeout(() => {
-          window.print();
+            <div class="pres-slide">
+              <div class="pres-banner"><div><div style="font-size:16px;font-weight:800;">${escapeHtml(g('edistSummaryTitle'))}</div><div style="font-size:10px;opacity:0.85;">Chhattisgarh</div></div><div style="font-size:11px;font-weight:700;">${printedDate}</div></div>
+              <div style="zoom:0.72;">${edistHtml}</div>
+            </div>`;
+
           setTimeout(() => {
-            w.innerHTML = '';
-            document.getElementById('dynamicPageStyle').innerHTML = `@page { size: A4 portrait; margin: 8mm; }`;
-          }, 500);
-        }, 200);
+            window.print();
+            setTimeout(() => {
+              w.innerHTML = '';
+              document.getElementById('dynamicPageStyle').innerHTML = `@page { size: A4 portrait; margin: 0; }`;
+            }, 500);
+          }, 200);
+        } catch (err) {
+          alert('Presentation PDF error: ' + err.message);
+        }
       }, 250);
     }
 
@@ -1854,9 +1872,14 @@
     function downloadAndLogNotice() {
       if (!activeRecord) return;
       const rec = activeRecord;
-      document.getElementById('dynamicPageStyle').innerHTML = `@page { size: A4 portrait; margin: 8mm; }`;
-      const w = document.getElementById('dedicatedPrintWrapper'); w.className = 'hidden notice-print'; w.innerHTML = document.getElementById('noticeSheetContent').outerHTML;
-      setTimeout(() => { window.print(); setTimeout(() => { w.innerHTML = ''; }, 500); }, 100);
+      document.getElementById('dynamicPageStyle').innerHTML = `@page { size: A4 portrait; margin: 0; }`;
+      const w = document.getElementById('dedicatedPrintWrapper');
+      w.className = 'hidden notice-print';
+      w.innerHTML = document.getElementById('noticeSheetContent').outerHTML;
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => { w.innerHTML = ''; }, 500);
+      }, 120);
       rec.noticeDownloaded = true; rec.downloadTime = new Date().toLocaleString('en-IN');
       fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'LOG_DOWNLOAD', district: rec.district, block: rec.block, gp: rec.gp, gpCode: rec.gpCode, cscId: rec.cscId, vleName: rec.vleName }) }).catch(() => {});
       updateKPIs(document.getElementById('filterMonth').value); renderSarpanchTable();
