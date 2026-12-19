@@ -81,24 +81,24 @@
 
     <div id="syncAlertBanner" class="hidden bg-rose-600 text-white text-xs font-semibold px-4 py-2 text-center"></div>
 
-    <!-- Navigation Tabs -->
-    <div class="max-w-7xl mx-auto px-4 flex gap-1 border-t border-white/10 pt-2 overflow-x-auto">
-      <button onclick="switchTab('overview')" id="tab-overview" class="tab-btn px-4 py-2 text-sm font-semibold rounded-t-lg bg-slate-50 text-indigo-900 whitespace-nowrap">
-1. Executive Report, Trend & Top VLEs
+    <!-- Navigation Tabs (Aligned in Single Row, No Scroll) -->
+    <div class="max-w-7xl mx-auto px-4 flex flex-wrap gap-1.5 border-t border-white/10 pt-2">
+      <button onclick="switchTab('overview')" id="tab-overview" class="tab-btn px-3 py-2 text-xs sm:text-sm font-semibold rounded-t-lg bg-slate-50 text-indigo-900 whitespace-nowrap">
+        1. Executive Report
       </button>
-      <button onclick="switchTab('geo')" id="tab-geo" class="tab-btn px-4 py-2 text-sm font-semibold rounded-t-lg text-blue-100 hover:bg-white/10 whitespace-nowrap">
-2. District & Block Comparison
+      <button onclick="switchTab('geo')" id="tab-geo" class="tab-btn px-3 py-2 text-xs sm:text-sm font-semibold rounded-t-lg text-blue-100 hover:bg-white/10 whitespace-nowrap">
+        2. District & Block
       </button>
-      <button onclick="switchTab('sarpanch')" id="tab-sarpanch" class="tab-btn px-4 py-2 text-sm font-semibold rounded-t-lg text-blue-100 hover:bg-white/10 flex items-center gap-1.5 whitespace-nowrap">
-3. Sarpanch Monitoring, Notice PDF & Pawati Upload
+      <button onclick="switchTab('sarpanch')" id="tab-sarpanch" class="tab-btn px-3 py-2 text-xs sm:text-sm font-semibold rounded-t-lg text-blue-100 hover:bg-white/10 flex items-center gap-1.5 whitespace-nowrap">
+        3. Sarpanch & Notice
         <span id="inactiveTabCount" class="bg-rose-500 text-white text-[11px] px-1.5 py-0.2 rounded-full">0</span>
       </button>
-      <button onclick="switchTab('matm')" id="tab-matm" class="tab-btn px-4 py-2 text-sm font-semibold rounded-t-lg text-blue-100 hover:bg-white/10 flex items-center gap-1.5 whitespace-nowrap">
-4. Micro ATM Order Report
+      <button onclick="switchTab('matm')" id="tab-matm" class="tab-btn px-3 py-2 text-xs sm:text-sm font-semibold rounded-t-lg text-blue-100 hover:bg-white/10 flex items-center gap-1.5 whitespace-nowrap">
+        4. Micro ATM
         <span id="matmTabCount" class="bg-amber-400 text-slate-950 font-extrabold text-[11px] px-1.5 py-0.2 rounded-full">0</span>
       </button>
-      <button onclick="switchTab('edist')" id="tab-edist" class="tab-btn px-4 py-2 text-sm font-semibold rounded-t-lg text-blue-100 hover:bg-white/10 flex items-center gap-1.5 whitespace-nowrap">
-5. E-District Report
+      <button onclick="switchTab('edist')" id="tab-edist" class="tab-btn px-3 py-2 text-xs sm:text-sm font-semibold rounded-t-lg text-blue-100 hover:bg-white/10 flex items-center gap-1.5 whitespace-nowrap">
+        5. E-District Report
         <span id="edistTabCount" class="bg-cyan-400 text-slate-950 font-extrabold text-[11px] px-1.5 py-0.2 rounded-full">0</span>
       </button>
     </div>
@@ -332,7 +332,7 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
           <div>
             <h3 id="geoTableTitle" class="text-base font-bold text-slate-800">District-Wise Performance Summary (Chhattisgarh State)</h3>
-            <p class="text-xs text-slate-500">Click any District/Block or figure to open full GP & VLE details in a new tab</p>
+            <p class="text-xs text-slate-500">Click any District/Block or figure to open full GP & VLE details</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <select id="geoSortSelect" onchange="onGeoSortDropdown()" class="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold bg-white text-slate-700">
@@ -526,10 +526,8 @@
       </div>
     </div>
 
-    <!-- TAB 5: E-DISTRICT REPORT (1 to 5 Upgrades Included) -->
+    <!-- TAB 5: E-DISTRICT REPORT -->
     <div id="view-edist" class="hidden space-y-5">
-
-      <!-- KPI Row -->
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
         <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm cursor-pointer hover:bg-slate-50 transition" onclick="resetEdistFilters()">
           <p class="text-xs font-bold text-slate-500 uppercase">Total ADSK Records</p>
@@ -558,7 +556,6 @@
         </div>
       </div>
 
-      <!-- Upgrade 1 & 4: Exception Buckets + Reconciliation Pills + WhatsApp Copy -->
       <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -577,7 +574,6 @@
         <div id="edistExceptionPills" class="flex flex-wrap gap-2"></div>
       </div>
 
-      <!-- Upgrade 2: Analytical Charts Row -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
           <h4 class="text-xs font-extrabold text-slate-700 uppercase mb-2">ID Creation Status Distribution</h4>
@@ -593,7 +589,6 @@
         </div>
       </div>
 
-      <!-- Summary Table (Upgrade 2 Progress Bars, Upgrade 5 Drilldown, PDF & Multi-Sheet Excel) -->
       <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
           <div>
@@ -632,7 +627,6 @@
         </div>
       </div>
 
-      <!-- Detailed E-District Analytical List -->
       <div id="edistDetailSection" class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
           <input type="text" id="edistSearchInput" onkeyup="renderEDistrictDetailList()" placeholder="Search E-District ID, CSC ID, GP, VLE Name..." class="border border-slate-300 rounded-lg px-3 py-2 text-sm w-full md:w-80" />
@@ -690,28 +684,15 @@
           <div><span class="text-slate-400 block">CSC ID & Phase</span><strong id="scCscPhase" class="font-mono text-slate-800">-</strong></div>
           <div><span class="text-slate-400 block">MoU & Service</span><strong id="scMouService" class="text-emerald-800">-</strong></div>
         </div>
-
         <div class="grid grid-cols-3 gap-3">
-          <div class="bg-blue-50 border border-blue-200 p-3 rounded-xl text-center">
-            <span class="text-[11px] font-bold text-blue-800 uppercase">Cumulative Tx</span>
-            <div id="scCumTx" class="text-xl font-extrabold text-blue-950 mt-0.5">0</div>
-          </div>
-          <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-xl text-center">
-            <span class="text-[11px] font-bold text-emerald-800 uppercase">Cumulative Amount</span>
-            <div id="scCumAmt" class="text-xl font-extrabold text-emerald-950 mt-0.5">₹0</div>
-          </div>
-          <div class="bg-amber-50 border border-amber-200 p-3 rounded-xl text-center">
-            <span class="text-[11px] font-bold text-amber-800 uppercase">Active Months</span>
-            <div id="scActiveMonths" class="text-xl font-extrabold text-amber-950 mt-0.5">0 / 0</div>
-          </div>
+          <div class="bg-blue-50 border border-blue-200 p-3 rounded-xl text-center"><span class="text-[11px] font-bold text-blue-800 uppercase">Cumulative Tx</span><div id="scCumTx" class="text-xl font-extrabold text-blue-950 mt-0.5">0</div></div>
+          <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-xl text-center"><span class="text-[11px] font-bold text-emerald-800 uppercase">Cumulative Amount</span><div id="scCumAmt" class="text-xl font-extrabold text-emerald-950 mt-0.5">₹0</div></div>
+          <div class="bg-amber-50 border border-amber-200 p-3 rounded-xl text-center"><span class="text-[11px] font-bold text-amber-800 uppercase">Active Months</span><div id="scActiveMonths" class="text-xl font-extrabold text-amber-950 mt-0.5">0 / 0</div></div>
         </div>
-
         <div>
           <h4 class="font-bold text-slate-800 mb-2 uppercase text-[11px]">Month-by-Month Transaction Breakdown</h4>
           <div id="scMonthGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-2"></div>
         </div>
-
-        <!-- E-District MIS Details inside Scorecard -->
         <div class="bg-cyan-50/70 border border-cyan-200 rounded-xl p-3">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <h4 class="font-bold text-cyan-950 uppercase text-[11px]">E-District MIS Details (FY 2026-27)</h4>
@@ -724,8 +705,6 @@
             <div><span class="text-slate-500 block text-[10px]">Amount FY 2026-27</span><strong id="scEdistAmt" class="text-emerald-800">₹0</strong></div>
           </div>
         </div>
-
-        <!-- Micro ATM Order Details inside Scorecard -->
         <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <h4 class="font-bold text-amber-950 uppercase text-[11px]">Micro ATM Order Details (Col J)</h4>
@@ -736,7 +715,6 @@
             <div><span class="text-slate-500 block text-[10px]">Remarks / Details</span><strong id="scMatmRemarks" class="text-slate-800">-</strong></div>
           </div>
         </div>
-
         <div class="flex flex-wrap justify-between items-center gap-2 pt-3 border-t border-slate-200">
           <div id="scTrackingInfo" class="text-slate-600 font-semibold">Notice Status: Not Generated</div>
           <div class="flex gap-2">
@@ -760,23 +738,15 @@
           </label>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="downloadAndLogNotice()" class="bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold px-4 py-2 rounded-lg shadow">
-            Print / Save Single Page PDF
-          </button>
-          <button onclick="closeModal()" class="bg-slate-600 hover:bg-slate-500 text-white text-xs font-semibold px-3 py-2 rounded-lg">
-            Close
-          </button>
+          <button onclick="downloadAndLogNotice()" class="bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold px-4 py-2 rounded-lg shadow">Print / Save Single Page PDF</button>
+          <button onclick="closeModal()" class="bg-slate-600 hover:bg-slate-500 text-white text-xs font-semibold px-3 py-2 rounded-lg">Close</button>
         </div>
       </div>
-
       <div class="p-4 md:p-8 bg-slate-100 overflow-y-auto max-h-[82vh]">
         <div id="noticeSheetContent" class="hindi-doc bg-white mx-auto max-w-[210mm] p-7 md:p-10 shadow-md border border-slate-300 text-[13.5px] leading-[1.6] text-black">
           <div class="text-center border-b-2 border-black pb-2 mb-2.5">
             <h2 class="text-lg font-bold tracking-wide">कार्यालय ग्राम पंचायत <span id="docGpHeader" class="underline decoration-dotted"></span></h2>
-            <p class="text-[14px] font-semibold">
-              विकासखंड: <span id="docBlockHeader" class="font-bold"></span>, &nbsp;&nbsp;
-              जिला: <span id="docDistrictHeader" class="font-bold"></span> (छ.ग.)
-            </p>
+            <p class="text-[14px] font-semibold">विकासखंड: <span id="docBlockHeader" class="font-bold"></span>, &nbsp;&nbsp; जिला: <span id="docDistrictHeader" class="font-bold"></span> (छ.ग.)</p>
           </div>
           <div class="flex justify-between items-center text-[13px] font-semibold mb-3.5">
             <div>पत्र क्रमांक: <span id="docLetterNo">......../ग्रा.पं./2026</span></div>
@@ -856,9 +826,7 @@
       </div>
       <div class="flex justify-end gap-2 mt-5">
         <button onclick="closePawatiModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold px-4 py-2 rounded-lg">Cancel</button>
-        <button id="submitPawatiBtn" onclick="submitPawatiUpload()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg shadow">
-          Upload Pawati
-        </button>
+        <button id="submitPawatiBtn" onclick="submitPawatiUpload()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg shadow">Upload Pawati</button>
       </div>
     </div>
   </div>
@@ -868,40 +836,33 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzQViqSWtkH7N5TAw4B4ZKJzVrOlpmyAj99X_nLU06lwqD6eJtN6Uv5ZqL22o__7VN1/exec";
-    const IDB_NAME = 'ADSK_FAST_DB_V11';
+    const IDB_NAME = 'ADSK_FAST_DB_V12';
     const IDB_STORE = 'cacheStore';
     const AUTO_SYNC_MS = 5 * 60 * 1000;
     const INR_EXCEL_FORMAT = '[$₹-4009] #,##,##0';
 
-    let rawData = [];
-    let filteredData = [];
-    let microAtmRaw = [];
-    let microAtmFiltered = [];
-    let eDistrictRaw = [];
-    let eDistrictFiltered = [];
-    let edistSummaryCache = [];
-    let edistDupKeys = new Set();
-    let masterKeySet = new Set();
-    let sarpanchCurrentList = [];
-    let availableMonths = [];
+    let rawData = [], filteredData = [], microAtmRaw = [], microAtmFiltered = [];
+    let eDistrictRaw = [], eDistrictFiltered = [], edistSummaryCache = [];
+    let edistDupKeys = new Set(), masterKeySet = new Set(), sarpanchCurrentList = [], availableMonths = [];
     let trackingMap = {};
-    let trendChartInstance = null;
-    let edistIdChartInst = null;
-    let edistActChartInst = null;
-    let edistTopBarChartInst = null;
-    let isFirstLoad = true;
-    let isSyncing = false;
-    let activeRecord = null;
-    let activeTab = 'overview';
+    let trendChartInstance = null, edistIdChartInst = null, edistActChartInst = null, edistTopBarChartInst = null;
+    let isFirstLoad = true, isSyncing = false, activeRecord = null, activeTab = 'overview';
     let dirtyTabs = { overview: true, geo: true, sarpanch: true, matm: true, edist: true };
     let geoSortState = { key: 'name', dir: 'asc' };
 
-    function setSyncStatus(state, text, alertMsg = '') {
-      const badge = document.getElementById('liveBadge');
-      const dot = document.getElementById('liveDot');
-      const badgeText = document.getElementById('liveBadgeText');
-      const alertBanner = document.getElementById('syncAlertBanner');
+    function switchTab(tab) {
+      activeTab = tab;
+      ['overview', 'geo', 'sarpanch', 'matm', 'edist'].forEach(t => {
+        document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('tab-' + t);
+        if (t === tab) btn.className = 'tab-btn px-3 py-2 text-xs sm:text-sm font-semibold rounded-t-lg bg-slate-50 text-indigo-900 whitespace-nowrap flex items-center gap-1.5';
+        else btn.className = 'tab-btn px-3 py-2 text-xs sm:text-sm font-semibold rounded-t-lg text-blue-100 hover:bg-white/10 whitespace-nowrap flex items-center gap-1.5';
+      });
+      renderActiveTabContent();
+    }
 
+    function setSyncStatus(state, text, alertMsg = '') {
+      const badge = document.getElementById('liveBadge'), dot = document.getElementById('liveDot'), badgeText = document.getElementById('liveBadgeText'), alertBanner = document.getElementById('syncAlertBanner');
       badgeText.textContent = text;
       if (state === 'LIVE') {
         badge.className = "bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-xs px-2.5 py-0.5 rounded-full flex items-center gap-1.5";
@@ -913,10 +874,7 @@
       } else {
         badge.className = "bg-rose-500/25 text-rose-200 border border-rose-400/50 text-xs px-2.5 py-0.5 rounded-full flex items-center gap-1.5";
         dot.className = "w-2 h-2 rounded-full bg-rose-400";
-        if (alertMsg) {
-          alertBanner.textContent = alertMsg;
-          alertBanner.classList.remove('hidden');
-        }
+        if (alertMsg) { alertBanner.textContent = alertMsg; alertBanner.classList.remove('hidden'); }
       }
     }
 
@@ -925,11 +883,8 @@
       const range = XLSX.utils.decode_range(ws['!ref']);
       for (let r = startRow; r <= range.e.r; r++) {
         colIndices.forEach(c => {
-          const cellRef = XLSX.utils.encode_cell({ r, c });
-          if (ws[cellRef] && typeof ws[cellRef].v === 'number') {
-            ws[cellRef].t = 'n';
-            ws[cellRef].z = INR_EXCEL_FORMAT;
-          }
+          const ref = XLSX.utils.encode_cell({ r, c });
+          if (ws[ref] && typeof ws[ref].v === 'number') { ws[ref].t = 'n'; ws[ref].z = INR_EXCEL_FORMAT; }
         });
       }
     }
@@ -939,18 +894,14 @@
       const m = String(dateStr).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
       if (!m) return null;
       const dt = new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
-      if (isNaN(dt.getTime())) return null;
-      return Math.max(0, Math.floor((Date.now() - dt.getTime()) / (1000 * 60 * 60 * 24)));
+      return isNaN(dt.getTime()) ? null : Math.max(0, Math.floor((Date.now() - dt.getTime()) / 86400000));
     }
 
     function saveToIDB(payload) {
       try {
         const req = indexedDB.open(IDB_NAME, 1);
         req.onupgradeneeded = (e) => e.target.result.createObjectStore(IDB_STORE);
-        req.onsuccess = (e) => {
-          const tx = e.target.result.transaction(IDB_STORE, 'readwrite');
-          tx.objectStore(IDB_STORE).put(payload, 'latest');
-        };
+        req.onsuccess = (e) => e.target.result.transaction(IDB_STORE, 'readwrite').objectStore(IDB_STORE).put(payload, 'latest');
       } catch (e) {}
     }
 
@@ -959,10 +910,9 @@
         const req = indexedDB.open(IDB_NAME, 1);
         req.onupgradeneeded = (e) => e.target.result.createObjectStore(IDB_STORE);
         req.onsuccess = (e) => {
-          const tx = e.target.result.transaction(IDB_STORE, 'readonly');
-          const getReq = tx.objectStore(IDB_STORE).get('latest');
-          getReq.onsuccess = () => cb(getReq.result || null);
-          getReq.onerror = () => cb(null);
+          const g = e.target.result.transaction(IDB_STORE, 'readonly').objectStore(IDB_STORE).get('latest');
+          g.onsuccess = () => cb(g.result || null);
+          g.onerror = () => cb(null);
         };
         req.onerror = () => cb(null);
       } catch (e) { cb(null); }
@@ -974,29 +924,25 @@
       const syncIcon = document.getElementById('syncIcon');
       if (syncIcon) syncIcon.classList.add('animate-spin');
       setSyncStatus('SYNCING', forceFresh ? 'Refreshing Live Sheet...' : 'Fast Syncing...');
-
-      const oldScript = document.getElementById('gas-jsonp-script');
-      if (oldScript) oldScript.remove();
-
+      const old = document.getElementById('gas-jsonp-script');
+      if (old) old.remove();
       if (window._jsonpTimer) clearTimeout(window._jsonpTimer);
       window._jsonpTimer = setTimeout(() => {
         if (isSyncing) {
           isSyncing = false;
           if (syncIcon) syncIcon.classList.remove('animate-spin');
-          setSyncStatus('ERROR', 'Sync Timeout', 'Apps Script doGet(e) me callback parameter support check karein ya New Version Deploy karein.');
+          setSyncStatus('ERROR', 'Sync Timeout', 'Apps Script doGet(e) me callback support check karein ya New Version Deploy karein.');
         }
       }, 30000);
-
-      const script = document.createElement('script');
-      script.id = 'gas-jsonp-script';
-      script.src = `${SCRIPT_URL}?callback=handleGasResponse&refresh=${forceFresh ? '1' : '0'}&t=${Date.now()}`;
-      script.onerror = () => {
-        clearTimeout(window._jsonpTimer);
-        isSyncing = false;
+      const s = document.createElement('script');
+      s.id = 'gas-jsonp-script';
+      s.src = `${SCRIPT_URL}?callback=handleGasResponse&refresh=${forceFresh ? '1' : '0'}&t=${Date.now()}`;
+      s.onerror = () => {
+        clearTimeout(window._jsonpTimer); isSyncing = false;
         if (syncIcon) syncIcon.classList.remove('animate-spin');
         setSyncStatus('ERROR', 'Script Load Error', 'Apps Script URL se script load nahi ho paya.');
       };
-      document.body.appendChild(script);
+      document.body.appendChild(s);
     }
 
     window.handleGasResponse = function(json) {
@@ -1005,11 +951,9 @@
       try {
         if (!json || json.status !== 'success') throw new Error(json?.message || "Sync Error");
         applyJsonPayload(json, false);
-        const nowTime = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        document.getElementById('lastSyncTime').textContent = `Last: ${nowTime}`;
+        document.getElementById('lastSyncTime').textContent = `Last: ${new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
         setSyncStatus('LIVE', `Live: ${rawData.length.toLocaleString('en-IN')} GPs`);
       } catch (err) {
-        console.error(err);
         setSyncStatus('ERROR', 'Script Error', 'Apps Script Error: ' + err.message);
       } finally {
         if (syncIcon) syncIcon.classList.remove('animate-spin');
@@ -1019,92 +963,60 @@
 
     function cleanMonthLabel(m) {
       const str = String(m || '').trim();
-      const dateMatch = str.match(/^[A-Za-z]{3}\s+([A-Za-z]{3})\s+\d{1,2}\s+(\d{4})/);
-      if (dateMatch) return `${dateMatch[1].toUpperCase()}'${dateMatch[2].slice(-2)}`;
-      const parenMatch = str.match(/\(([^)]+)\)/);
-      if (parenMatch && parenMatch[1]) return parenMatch[1].trim();
-      return str;
+      const dm = str.match(/^[A-Za-z]{3}\s+([A-Za-z]{3})\s+\d{1,2}\s+(\d{4})/);
+      if (dm) return `${dm[1].toUpperCase()}'${dm[2].slice(-2)}`;
+      const pm = str.match(/\(([^)]+)\)/);
+      return (pm && pm[1]) ? pm[1].trim() : str;
     }
-
-    function isValidMonthLabel(m) {
-      const upper = String(m || '').trim().toUpperCase();
-      return upper && !upper.includes('CUMULATIVE') && !upper.includes('CUMM');
-    }
-
+    function isValidMonthLabel(m) { const u = String(m || '').trim().toUpperCase(); return u && !u.includes('CUMULATIVE') && !u.includes('CUMM'); }
     function getCumulativeMonthCount() {
-      const mList = availableMonths;
-      if (!mList.length) return 1;
-      const lastMonth = mList[mList.length - 1];
+      if (!availableMonths.length) return 1;
       const monthNames = { JAN:0, FEB:1, MAR:2, APR:3, MAY:4, JUN:5, JUL:6, AUG:7, SEP:8, OCT:9, NOV:10, DEC:11 };
-      const clean = String(lastMonth || '').trim().toUpperCase();
-      const match = clean.match(/^([A-Z]{3})[A-Z]*[\s'\-\/]*(\d{2,4})$/);
+      const match = String(availableMonths[availableMonths.length - 1] || '').trim().toUpperCase().match(/^([A-Z]{3})[A-Z]*[\s'\-\/]*(\d{2,4})$/);
       if (match && monthNames[match[1]] !== undefined) {
-        const mIdx = monthNames[match[1]];
-        let yr = parseInt(match[2], 10);
-        if (yr < 100) yr += 2000;
-        const diffFromMay25 = (yr * 12 + mIdx) - (2025 * 12 + 4) + 1;
-        if (diffFromMay25 >= 1) return diffFromMay25;
+        let yr = parseInt(match[2], 10); if (yr < 100) yr += 2000;
+        const diff = (yr * 12 + monthNames[match[1]]) - (2025 * 12 + 4) + 1;
+        if (diff >= 1) return diff;
       }
-      const hasApr25 = mList[0] && mList[0].toUpperCase().includes('APR');
-      return Math.max(1, hasApr25 ? mList.length - 1 : mList.length);
+      return Math.max(1, availableMonths[0].toUpperCase().includes('APR') ? availableMonths.length - 1 : availableMonths.length);
     }
 
     function applyJsonPayload(json, fromLocalCache = false) {
-      const rawMonths = json.months || [];
       const validMonthIndices = [];
       availableMonths = [];
-
-      rawMonths.forEach((m, idx) => {
-        const cleanLabel = cleanMonthLabel(m);
-        if (isValidMonthLabel(cleanLabel)) {
-          availableMonths.push(cleanLabel);
-          validMonthIndices.push(idx);
-        }
+      (json.months || []).forEach((m, idx) => {
+        const c = cleanMonthLabel(m);
+        if (isValidMonthLabel(c)) { availableMonths.push(c); validMonthIndices.push(idx); }
       });
-
       document.getElementById('trendMonthsBadge').textContent = `${availableMonths.length} Months Loaded`;
-
       trackingMap = json.tracking || {};
       const dict = Array.isArray(json.dict) ? json.dict : null;
-      const fromDict = (val) => (dict && typeof val === 'number' && val >= 0 && dict[val] !== undefined) ? dict[val] : String(val || '').trim();
+      const fromDict = (v) => (dict && typeof v === 'number' && v >= 0 && dict[v] !== undefined) ? dict[v] : String(v || '').trim();
 
       const recs = json.records || [];
       rawData = new Array(recs.length);
       masterKeySet = new Set();
-
       for (let idx = 0; idx < recs.length; idx++) {
-        const r = recs[idx];
-        const gpCode = String(r[5] || '').trim();
-        const cscId = String(r[6] || '').trim();
+        const r = recs[idx], gpCode = String(r[5] || '').trim(), cscId = String(r[6] || '').trim();
         if (cscId) masterKeySet.add('CSC:' + cscId.toUpperCase());
         if (gpCode) masterKeySet.add('GP:' + gpCode.toUpperCase());
-
         const tr = trackingMap[`${gpCode}_${cscId}`] || { downloaded: false, pawatiUploaded: false, pawatiUrl: '' };
-        const mRaw = r[12] || [];
-        const monthlyArr = new Array(validMonthIndices.length);
+        const mRaw = r[12] || [], monthlyArr = new Array(validMonthIndices.length);
         let anyActive = false;
-
         for (let i = 0; i < validMonthIndices.length; i++) {
-          const origIdx = validMonthIndices[i];
-          const m = mRaw[origIdx] || [0, 0, 0];
-          const isAct = m[2] === 1;
+          const m = mRaw[validMonthIndices[i]] || [0, 0, 0], isAct = m[2] === 1;
           if (isAct) anyActive = true;
           monthlyArr[i] = { month: availableMonths[i], tx: Number(m[0]) || 0, amt: Number(m[1]) || 0, status: isAct ? 'ACTIVE' : 'INACTIVE' };
         }
-
         const len = monthlyArr.length;
         const inactive1M = len >= 1 ? monthlyArr[len - 1].status === 'INACTIVE' : false;
-        const inactive2M = len >= 2 ? (monthlyArr[len - 1].status === 'INACTIVE' && monthlyArr[len - 2].status === 'INACTIVE') : false;
+        const inactive2M = len >= 2 ? (inactive1M && monthlyArr[len - 2].status === 'INACTIVE') : false;
         const inactive3M = r[15] === 1 || (len >= 3 && inactive2M && monthlyArr[len - 3].status === 'INACTIVE');
-        const cumTx = Number(r[13]) || 0;
-        const cumAmt = Number(r[14]) || 0;
+        const cumTx = Number(r[13]) || 0, cumAmt = Number(r[14]) || 0;
         const isCumAct = r[16] !== undefined ? (r[16] === 1) : (cumTx > 0 || anyActive);
-
         let phaseVal = fromDict(r[11]).toUpperCase();
         if (/^[1-5]$/.test(phaseVal)) phaseVal = `PHASE ${phaseVal}`;
-
         const noticeDaysAgo = (tr.downloaded && !tr.pawatiUploaded) ? parseIndianDateDaysAgo(tr.downloadTime) : null;
-
         rawData[idx] = {
           district: fromDict(r[0]), districtCode: fromDict(r[1]), block: fromDict(r[2]), blockCode: fromDict(r[3]),
           gp: String(r[4] || '').trim(), gpCode, cscId, vleName: String(r[7] || '').trim(),
@@ -1116,79 +1028,47 @@
         };
       }
 
-      const mRecs = json.microAtm || [];
-      microAtmRaw = mRecs.map(mr => ({
+      microAtmRaw = (json.microAtm || []).map(mr => ({
         district: fromDict(mr[0]).toUpperCase(), block: fromDict(mr[1]).toUpperCase(),
         gp: String(mr[2] || '').trim(), gpCode: String(mr[3] || '').trim(),
         cscId: String(mr[4] || '').trim(), vleName: String(mr[5] || '').trim(),
         orderStatus: fromDict(mr[6]).toUpperCase(), remarks: String(mr[7] || '').trim()
       }));
 
-      const eRecs = json.eDistrict || [];
-      const seenCount = {};
-      eRecs.forEach(er => {
-        const key = `${String(er[4] || '').trim().toUpperCase()}|${String(er[3] || '').trim().toUpperCase()}`;
-        seenCount[key] = (seenCount[key] || 0) + 1;
-      });
+      const eRecs = json.eDistrict || [], seenCount = {};
+      eRecs.forEach(er => { const k = `${String(er[4] || '').trim().toUpperCase()}|${String(er[3] || '').trim().toUpperCase()}`; seenCount[k] = (seenCount[k] || 0) + 1; });
       edistDupKeys = new Set(Object.keys(seenCount).filter(k => seenCount[k] > 1));
-
       eDistrictRaw = eRecs.map(er => {
-        const cscId = String(er[4] || '').trim();
-        const gpCode = String(er[3] || '').trim();
-        const dupKey = `${cscId.toUpperCase()}|${gpCode.toUpperCase()}`;
-        const inMaster = (cscId && masterKeySet.has('CSC:' + cscId.toUpperCase())) || (gpCode && masterKeySet.has('GP:' + gpCode.toUpperCase()));
+        const cscId = String(er[4] || '').trim(), gpCode = String(er[3] || '').trim();
         return {
           district: fromDict(er[0]).toUpperCase(), block: fromDict(er[1]).toUpperCase(),
           gp: String(er[2] || '').trim(), gpCode, cscId, vleName: String(er[5] || '').trim(),
           eDistrictId: String(er[6] || '').trim(), idStatus: fromDict(er[7]).toUpperCase(),
-          txn: Number(er[8]) || 0, amt: Number(er[9]) || 0,
-          activeStatus: fromDict(er[10]).toUpperCase(),
-          isDuplicate: edistDupKeys.has(dupKey),
-          inMaster
+          txn: Number(er[8]) || 0, amt: Number(er[9]) || 0, activeStatus: fromDict(er[10]).toUpperCase(),
+          isDuplicate: edistDupKeys.has(`${cscId.toUpperCase()}|${gpCode.toUpperCase()}`),
+          inMaster: (cscId && masterKeySet.has('CSC:' + cscId.toUpperCase())) || (gpCode && masterKeySet.has('GP:' + gpCode.toUpperCase()))
         };
       });
 
-      if (isFirstLoad) { populateDropdowns(); isFirstLoad = false; }
-      else { refreshDropdownOptionsPreservingSelection(); }
-
+      if (isFirstLoad) { populateDropdowns(); isFirstLoad = false; } else { refreshDropdownOptionsPreservingSelection(); }
       updateDynamic3MonthHeaders();
       applyFilters();
       if (!fromLocalCache) saveToIDB(json);
     }
 
     function handleGlobalQuickSearch() {
-      const q = document.getElementById('globalQuickSearch').value.trim().toLowerCase();
-      const dd = document.getElementById('quickSearchDropdown');
+      const q = document.getElementById('globalQuickSearch').value.trim().toLowerCase(), dd = document.getElementById('quickSearchDropdown');
       if (q.length < 2) { dd.classList.add('hidden'); return; }
-
-      const matches = rawData.filter(r =>
-        r.cscId.toLowerCase().includes(q) || r.gpCode.toLowerCase().includes(q) ||
-        r.gp.toLowerCase().includes(q) || r.vleName.toLowerCase().includes(q)
-      ).slice(0, 15);
-
-      dd.innerHTML = matches.length ? matches.map(r => `
-        <div onclick="openVleScorecard('${r.gpCode.replace(/'/g, "\\'")}', '${r.cscId.replace(/'/g, "\\'")}')"
-             class="p-2.5 hover:bg-indigo-50 cursor-pointer flex justify-between items-center text-xs">
-          <div>
-            <div class="font-bold text-indigo-950">${r.vleName} <span class="font-mono text-[11px] text-slate-500">(${r.cscId})</span></div>
-            <div class="text-[11px] text-slate-600">GP: <strong>${r.gp}</strong> (${r.gpCode}) • ${r.block}, ${r.district}</div>
-          </div>
-          <span class="text-[11px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">View Card →</span>
-        </div>`).join('') : `<div class="p-3 text-xs text-slate-500">Koi VLE ya Gram Panchayat nahi mili.</div>`;
+      const matches = rawData.filter(r => r.cscId.toLowerCase().includes(q) || r.gpCode.toLowerCase().includes(q) || r.gp.toLowerCase().includes(q) || r.vleName.toLowerCase().includes(q)).slice(0, 15);
+      dd.innerHTML = matches.length ? matches.map(r => `<div onclick="openVleScorecard('${r.gpCode.replace(/'/g, "\\'")}', '${r.cscId.replace(/'/g, "\\'")}')" class="p-2.5 hover:bg-indigo-50 cursor-pointer flex justify-between items-center text-xs"><div><div class="font-bold text-indigo-950">${r.vleName} <span class="font-mono text-[11px] text-slate-500">(${r.cscId})</span></div><div class="text-[11px] text-slate-600">GP: <strong>${r.gp}</strong> (${r.gpCode}) • ${r.block}, ${r.district}</div></div><span class="text-[11px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">View Card →</span></div>`).join('') : `<div class="p-3 text-xs text-slate-500">Koi VLE ya Gram Panchayat nahi mili.</div>`;
       dd.classList.remove('hidden');
     }
-
-    document.addEventListener('click', (e) => {
-      const box = document.getElementById('globalQuickSearch');
-      const dd = document.getElementById('quickSearchDropdown');
-      if (box && dd && !box.contains(e.target) && !dd.contains(e.target)) dd.classList.add('hidden');
-    });
+    document.addEventListener('click', (e) => { const box = document.getElementById('globalQuickSearch'), dd = document.getElementById('quickSearchDropdown'); if (box && dd && !box.contains(e.target) && !dd.contains(e.target)) dd.classList.add('hidden'); });
 
     function openVleScorecard(gpCode, cscId) {
       document.getElementById('quickSearchDropdown').classList.add('hidden');
       const r = rawData.find(item => item.gpCode === gpCode && item.cscId === cscId) || rawData.find(item => item.gpCode === gpCode);
       if (!r) return;
-
       document.getElementById('scVleName').textContent = r.vleName || 'N/A';
       document.getElementById('scDistBlock').textContent = `${r.district} / ${r.block}`;
       document.getElementById('scGp').textContent = `${r.gp} (${r.gpCode})`;
@@ -1196,196 +1076,88 @@
       document.getElementById('scMouService').textContent = `${r.mouStatus} • ${r.serviceType}`;
       document.getElementById('scCumTx').textContent = r.cumTx.toLocaleString('en-IN');
       document.getElementById('scCumAmt').textContent = '₹' + Math.round(r.cumAmt).toLocaleString('en-IN');
+      document.getElementById('scActiveMonths').textContent = `${r.monthly.filter(m => m.status === 'ACTIVE').length} / ${r.monthly.length}`;
+      document.getElementById('scMonthGrid').innerHTML = r.monthly.map(m => `<div class="p-2 rounded-lg border ${m.status === 'ACTIVE' ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/60 border-rose-200'}"><div class="flex justify-between items-center text-[10px] font-bold"><span class="text-slate-700">${m.month}</span><span class="${m.status === 'ACTIVE' ? 'text-emerald-700' : 'text-rose-700'}">${m.status === 'ACTIVE' ? 'ACT' : 'INACT'}</span></div><div class="font-extrabold text-slate-900 text-xs mt-1">${m.tx.toLocaleString('en-IN')} Tx</div><div class="text-[10px] text-slate-500">₹${Math.round(m.amt).toLocaleString('en-IN')}</div></div>`).join('');
 
-      const activeMCount = r.monthly.filter(m => m.status === 'ACTIVE').length;
-      document.getElementById('scActiveMonths').textContent = `${activeMCount} / ${r.monthly.length}`;
-
-      document.getElementById('scMonthGrid').innerHTML = r.monthly.map(m => `
-        <div class="p-2 rounded-lg border ${m.status === 'ACTIVE' ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/60 border-rose-200'}">
-          <div class="flex justify-between items-center text-[10px] font-bold">
-            <span class="text-slate-700">${m.month}</span>
-            <span class="${m.status === 'ACTIVE' ? 'text-emerald-700' : 'text-rose-700'}">${m.status === 'ACTIVE' ? 'ACT' : 'INACT'}</span>
-          </div>
-          <div class="font-extrabold text-slate-900 text-xs mt-1">${m.tx.toLocaleString('en-IN')} Tx</div>
-          <div class="text-[10px] text-slate-500">₹${Math.round(m.amt).toLocaleString('en-IN')}</div>
-        </div>`).join('');
-
-      const cleanCsc = String(r.cscId || '').trim().toLowerCase();
-      const cleanGpCode = String(r.gpCode || '').trim().toLowerCase();
-
-      // E-District MIS match inside Scorecard
+      const cleanCsc = String(r.cscId || '').trim().toLowerCase(), cleanGpCode = String(r.gpCode || '').trim().toLowerCase();
       const edMatch = eDistrictRaw.find(e => cleanCsc && e.cscId.toLowerCase() === cleanCsc) || eDistrictRaw.find(e => cleanGpCode && e.gpCode.toLowerCase() === cleanGpCode) || null;
-      const edistIdEl = document.getElementById('scEdistId');
-      const edistStatusEl = document.getElementById('scEdistStatus');
-      const edistTxnEl = document.getElementById('scEdistTxn');
-      const edistAmtEl = document.getElementById('scEdistAmt');
-      const edistBadgeEl = document.getElementById('scEdistActBadge');
-
       if (edMatch) {
         const isAct = isEdistActive(edMatch);
-        edistIdEl.textContent = edMatch.eDistrictId || 'Not Assigned';
-        edistStatusEl.textContent = edMatch.idStatus || 'PENDING';
-        edistTxnEl.textContent = edMatch.txn.toLocaleString('en-IN');
-        edistAmtEl.textContent = '₹' + Math.round(edMatch.amt).toLocaleString('en-IN');
-        edistBadgeEl.textContent = edMatch.activeStatus || (isAct ? 'ACTIVE' : 'INACTIVE');
-        edistBadgeEl.className = `text-[10px] font-bold px-2 py-0.5 rounded border ${isAct ? 'bg-emerald-100 text-emerald-800 border-emerald-200' : 'bg-amber-100 text-amber-900 border-amber-200'}`;
+        document.getElementById('scEdistId').textContent = edMatch.eDistrictId || 'Not Assigned';
+        document.getElementById('scEdistStatus').textContent = edMatch.idStatus || 'PENDING';
+        document.getElementById('scEdistTxn').textContent = edMatch.txn.toLocaleString('en-IN');
+        document.getElementById('scEdistAmt').textContent = '₹' + Math.round(edMatch.amt).toLocaleString('en-IN');
+        const b = document.getElementById('scEdistActBadge'); b.textContent = edMatch.activeStatus || (isAct ? 'ACTIVE' : 'INACTIVE');
+        b.className = `text-[10px] font-bold px-2 py-0.5 rounded border ${isAct ? 'bg-emerald-100 text-emerald-800 border-emerald-200' : 'bg-amber-100 text-amber-900 border-amber-200'}`;
       } else {
-        edistIdEl.textContent = 'Not Found'; edistStatusEl.textContent = 'N/A'; edistTxnEl.textContent = '0'; edistAmtEl.textContent = '₹0';
-        edistBadgeEl.textContent = 'NO MIS DATA'; edistBadgeEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded border bg-slate-100 text-slate-600 border-slate-200';
+        document.getElementById('scEdistId').textContent = 'Not Found'; document.getElementById('scEdistStatus').textContent = 'N/A'; document.getElementById('scEdistTxn').textContent = '0'; document.getElementById('scEdistAmt').textContent = '₹0';
+        const b = document.getElementById('scEdistActBadge'); b.textContent = 'NO MIS DATA'; b.className = 'text-[10px] font-bold px-2 py-0.5 rounded border bg-slate-100 text-slate-600 border-slate-200';
       }
 
-      // Micro ATM match inside Scorecard
       const matmMatch = microAtmRaw.find(m => cleanCsc && m.cscId.toLowerCase() === cleanCsc) || microAtmRaw.find(m => cleanGpCode && m.gpCode.toLowerCase() === cleanGpCode) || null;
-      const matmStatusEl = document.getElementById('scMatmStatus');
-      const matmRemarksEl = document.getElementById('scMatmRemarks');
-      const matmBadgeEl = document.getElementById('scMatmStatusBadge');
-
       if (matmMatch) {
-        const stText = matmMatch.orderStatus || 'PENDING';
-        matmStatusEl.textContent = stText;
-        matmRemarksEl.textContent = matmMatch.remarks || '-';
-        matmBadgeEl.textContent = stText;
-        matmBadgeEl.className = `text-[10px] font-bold px-2 py-0.5 rounded border ${getMatmBadgeColor(stText)}`;
+        document.getElementById('scMatmStatus').textContent = matmMatch.orderStatus || 'PENDING';
+        document.getElementById('scMatmRemarks').textContent = matmMatch.remarks || '-';
+        const b = document.getElementById('scMatmStatusBadge'); b.textContent = matmMatch.orderStatus || 'PENDING'; b.className = `text-[10px] font-bold px-2 py-0.5 rounded border ${getMatmBadgeColor(matmMatch.orderStatus)}`;
       } else {
-        matmStatusEl.textContent = 'Not Found'; matmRemarksEl.textContent = '-';
-        matmBadgeEl.textContent = 'NO ORDER DATA'; matmBadgeEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded border bg-slate-100 text-slate-600 border-slate-200';
+        document.getElementById('scMatmStatus').textContent = 'Not Found'; document.getElementById('scMatmRemarks').textContent = '-';
+        const b = document.getElementById('scMatmStatusBadge'); b.textContent = 'NO ORDER DATA'; b.className = 'text-[10px] font-bold px-2 py-0.5 rounded border bg-slate-100 text-slate-600 border-slate-200';
       }
 
-      document.getElementById('scTrackingInfo').innerHTML = r.pawatiUploaded
-        ? `<span class="text-emerald-700">✓ Pawati Uploaded (${r.uploadTime})</span>`
-        : r.noticeDownloaded ? `<span class="text-blue-700">Notice Downloaded (${r.downloadTime})</span>` : `<span class="text-slate-500">Notice Status: Not Generated Yet</span>`;
-
+      document.getElementById('scTrackingInfo').innerHTML = r.pawatiUploaded ? `<span class="text-emerald-700">✓ Pawati Uploaded (${r.uploadTime})</span>` : r.noticeDownloaded ? `<span class="text-blue-700">Notice Downloaded (${r.downloadTime})</span>` : `<span class="text-slate-500">Notice Status: Not Generated Yet</span>`;
       document.getElementById('scOpenNoticeBtn').onclick = () => { closeScorecardModal(); openNotice(r); };
       document.getElementById('scOpenPawatiBtn').onclick = () => { closeScorecardModal(); openPawatiModal(r); };
-      document.getElementById('scorecardModal').classList.remove('hidden');
-      document.getElementById('scorecardModal').classList.add('flex');
+      document.getElementById('scorecardModal').classList.remove('hidden'); document.getElementById('scorecardModal').classList.add('flex');
     }
+    function closeScorecardModal() { document.getElementById('scorecardModal').classList.add('hidden'); document.getElementById('scorecardModal').classList.remove('flex'); }
 
-    function closeScorecardModal() {
-      document.getElementById('scorecardModal').classList.add('hidden');
-      document.getElementById('scorecardModal').classList.remove('flex');
-    }
-
-    function formatMonthLabel(rawM) {
-      const m = String(rawM || '').trim();
-      const match = m.match(/^([A-Za-z]+)'?(\d{2})$/);
-      if (match) return `${match[1].charAt(0).toUpperCase() + match[1].slice(1).toLowerCase()} 20${match[2]}`;
-      return m;
-    }
-
-    function getLast3MonthsFormatted() {
-      if (availableMonths.length < 3) return "Last 3 Months";
-      const last3 = availableMonths.slice(-3).map(formatMonthLabel);
-      return `${last3[0]}, ${last3[1]} & ${last3[2]}`;
-    }
-
-    function updateDynamic3MonthHeaders() {
-      const formatted3M = getLast3MonthsFormatted();
-      document.getElementById('last3MonthsNames').textContent = formatted3M;
-      document.getElementById('thLast3MHeader').textContent = `Last 3 Months (${formatted3M}) Inactive ↕`;
-    }
+    function formatMonthLabel(rawM) { const m = String(rawM || '').trim().match(/^([A-Za-z]+)'?(\d{2})$/); return m ? `${m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase()} 20${m[2]}` : rawM; }
+    function getLast3MonthsFormatted() { if (availableMonths.length < 3) return "Last 3 Months"; const l = availableMonths.slice(-3).map(formatMonthLabel); return `${l[0]}, ${l[1]} & ${l[2]}`; }
+    function updateDynamic3MonthHeaders() { const f = getLast3MonthsFormatted(); document.getElementById('last3MonthsNames').textContent = f; document.getElementById('thLast3MHeader').textContent = `Last 3 Months (${f}) Inactive ↕`; }
 
     function populateDropdowns() {
-      const districts = [...new Set([
-        ...rawData.map(r => r.district).filter(Boolean),
-        ...microAtmRaw.map(r => r.district).filter(Boolean),
-        ...eDistrictRaw.map(r => r.district).filter(Boolean)
-      ])].sort((a, b) => a.localeCompare(b));
-
+      const districts = [...new Set([...rawData.map(r => r.district).filter(Boolean), ...microAtmRaw.map(r => r.district).filter(Boolean), ...eDistrictRaw.map(r => r.district).filter(Boolean)])].sort((a, b) => a.localeCompare(b));
       const phases = [...new Set(rawData.map(r => r.phase).filter(p => p && p !== 'MALE' && p !== 'FEMALE'))].sort((a, b) => a.localeCompare(b));
       const mous = [...new Set(rawData.map(r => r.mouStatus).filter(Boolean))].sort();
-
       fillSelect('filterDistrict', districts, 'All Districts (State)');
       fillSelect('filterPhase', phases, 'All Phases (Phase 1 to 5)');
       fillSelect('filterMou', mous, 'All MoU Status');
-
-      const monthSel = document.getElementById('filterMonth');
-      monthSel.innerHTML = `<option value="CUMULATIVE">Cumulative (All Months)</option>`;
-      [...availableMonths].reverse().forEach(m => { monthSel.innerHTML += `<option value="${m}">${m}</option>`; });
-
-      const topPeriodSel = document.getElementById('topVlePeriod');
-      topPeriodSel.innerHTML = `<option value="CUMULATIVE">Cumulative Basis (All Months Total)</option><option value="ALL_MONTHS">All Months (Month-by-Month Combined)</option>`;
-      [...availableMonths].reverse().forEach(m => { topPeriodSel.innerHTML += `<option value="${m}">Month: ${m}</option>`; });
+      const mSel = document.getElementById('filterMonth'); mSel.innerHTML = `<option value="CUMULATIVE">Cumulative (All Months)</option>`;
+      [...availableMonths].reverse().forEach(m => { mSel.innerHTML += `<option value="${m}">${m}</option>`; });
+      const tSel = document.getElementById('topVlePeriod'); tSel.innerHTML = `<option value="CUMULATIVE">Cumulative Basis (All Months Total)</option><option value="ALL_MONTHS">All Months (Month-by-Month Combined)</option>`;
+      [...availableMonths].reverse().forEach(m => { tSel.innerHTML += `<option value="${m}">Month: ${m}</option>`; });
     }
 
     function refreshDropdownOptionsPreservingSelection() {
-      const prevDist = document.getElementById('filterDistrict').value;
-      const prevBlock = document.getElementById('filterBlock').value;
-      const prevMonth = document.getElementById('filterMonth').value;
-      const prevPhase = document.getElementById('filterPhase').value;
-      const prevMou = document.getElementById('filterMou').value;
-      const prevTopPeriod = document.getElementById('topVlePeriod').value;
-
+      const pD = document.getElementById('filterDistrict').value, pB = document.getElementById('filterBlock').value, pM = document.getElementById('filterMonth').value, pP = document.getElementById('filterPhase').value, pMo = document.getElementById('filterMou').value, pT = document.getElementById('topVlePeriod').value;
       populateDropdowns();
-      document.getElementById('filterDistrict').value = prevDist;
-      const blocks = [...new Set([
-        ...rawData.filter(r => prevDist === 'ALL' || r.district === prevDist).map(r => r.block).filter(Boolean),
-        ...microAtmRaw.filter(r => prevDist === 'ALL' || r.district === prevDist).map(r => r.block).filter(Boolean),
-        ...eDistrictRaw.filter(r => prevDist === 'ALL' || r.district === prevDist).map(r => r.block).filter(Boolean)
-      ])].sort((a, b) => a.localeCompare(b));
+      document.getElementById('filterDistrict').value = pD;
+      const blocks = [...new Set([...rawData.filter(r => pD === 'ALL' || r.district === pD).map(r => r.block).filter(Boolean), ...microAtmRaw.filter(r => pD === 'ALL' || r.district === pD).map(r => r.block).filter(Boolean), ...eDistrictRaw.filter(r => pD === 'ALL' || r.district === pD).map(r => r.block).filter(Boolean)])].sort((a, b) => a.localeCompare(b));
       fillSelect('filterBlock', blocks, 'All Blocks');
-      document.getElementById('filterBlock').value = prevBlock;
-      if ([...document.getElementById('filterMonth').options].some(o => o.value === prevMonth)) document.getElementById('filterMonth').value = prevMonth;
-      document.getElementById('filterPhase').value = prevPhase;
-      document.getElementById('filterMou').value = prevMou;
-      if ([...document.getElementById('topVlePeriod').options].some(o => o.value === prevTopPeriod)) document.getElementById('topVlePeriod').value = prevTopPeriod;
+      document.getElementById('filterBlock').value = pB;
+      if ([...document.getElementById('filterMonth').options].some(o => o.value === pM)) document.getElementById('filterMonth').value = pM;
+      document.getElementById('filterPhase').value = pP; document.getElementById('filterMou').value = pMo;
+      if ([...document.getElementById('topVlePeriod').options].some(o => o.value === pT)) document.getElementById('topVlePeriod').value = pT;
     }
 
-    function fillSelect(id, items, defaultLabel) {
-      const sel = document.getElementById(id);
-      sel.innerHTML = `<option value="ALL">${defaultLabel}</option>`;
-      items.forEach(item => { sel.innerHTML += `<option value="${item}">${item}</option>`; });
-    }
-
+    function fillSelect(id, items, defaultLabel) { const sel = document.getElementById(id); sel.innerHTML = `<option value="ALL">${defaultLabel}</option>`; items.forEach(i => { sel.innerHTML += `<option value="${i}">${i}</option>`; }); }
     function onDistrictChange() {
       const dist = document.getElementById('filterDistrict').value;
-      const blocks = [...new Set([
-        ...rawData.filter(r => dist === 'ALL' || r.district === dist).map(r => r.block).filter(Boolean),
-        ...microAtmRaw.filter(r => dist === 'ALL' || r.district === dist).map(r => r.block).filter(Boolean),
-        ...eDistrictRaw.filter(r => dist === 'ALL' || r.district === dist).map(r => r.block).filter(Boolean)
-      ])].sort((a, b) => a.localeCompare(b));
-      fillSelect('filterBlock', blocks, 'All Blocks');
-      applyFilters();
+      const blocks = [...new Set([...rawData.filter(r => dist === 'ALL' || r.district === dist).map(r => r.block).filter(Boolean), ...microAtmRaw.filter(r => dist === 'ALL' || r.district === dist).map(r => r.block).filter(Boolean), ...eDistrictRaw.filter(r => dist === 'ALL' || r.district === dist).map(r => r.block).filter(Boolean)])].sort((a, b) => a.localeCompare(b));
+      fillSelect('filterBlock', blocks, 'All Blocks'); applyFilters();
     }
-
-    function onGlobalMonthChange() {
-      const selectedMonth = document.getElementById('filterMonth').value;
-      const topPeriodSel = document.getElementById('topVlePeriod');
-      if ([...topPeriodSel.options].some(o => o.value === selectedMonth)) topPeriodSel.value = selectedMonth;
-      applyFilters();
-    }
-
-    function resetFilters() {
-      document.getElementById('filterDistrict').value = 'ALL';
-      onDistrictChange();
-      document.getElementById('filterMonth').value = 'CUMULATIVE';
-      document.getElementById('topVlePeriod').value = 'CUMULATIVE';
-      document.getElementById('filterPhase').value = 'ALL';
-      document.getElementById('filterMou').value = 'ALL';
-      applyFilters();
-    }
-
-    function getMetricsForRow(row, selectedMonth) {
-      if (selectedMonth === 'CUMULATIVE') return { tx: row.cumTx, amt: row.cumAmt, isActive: row.isCumActive };
-      const mObj = row.monthly.find(m => m.month === selectedMonth);
-      return mObj ? { tx: mObj.tx, amt: mObj.amt, isActive: mObj.status === 'ACTIVE' } : { tx: 0, amt: 0, isActive: false };
-    }
+    function onGlobalMonthChange() { const m = document.getElementById('filterMonth').value, t = document.getElementById('topVlePeriod'); if ([...t.options].some(o => o.value === m)) t.value = m; applyFilters(); }
+    function resetFilters() { document.getElementById('filterDistrict').value = 'ALL'; onDistrictChange(); document.getElementById('filterMonth').value = 'CUMULATIVE'; document.getElementById('topVlePeriod').value = 'CUMULATIVE'; document.getElementById('filterPhase').value = 'ALL'; document.getElementById('filterMou').value = 'ALL'; applyFilters(); }
+    function getMetricsForRow(row, m) { if (m === 'CUMULATIVE') return { tx: row.cumTx, amt: row.cumAmt, isActive: row.isCumActive }; const o = row.monthly.find(x => x.month === m); return o ? { tx: o.tx, amt: o.amt, isActive: o.status === 'ACTIVE' } : { tx: 0, amt: 0, isActive: false }; }
 
     function applyFilters() {
-      const dist = document.getElementById('filterDistrict').value;
-      const block = document.getElementById('filterBlock').value;
-      const phase = document.getElementById('filterPhase').value;
-      const mou = document.getElementById('filterMou').value;
-      const selectedMonth = document.getElementById('filterMonth').value;
-
+      const dist = document.getElementById('filterDistrict').value, block = document.getElementById('filterBlock').value, phase = document.getElementById('filterPhase').value, mou = document.getElementById('filterMou').value, m = document.getElementById('filterMonth').value;
       filteredData = rawData.filter(r => (dist === 'ALL' || r.district === dist) && (block === 'ALL' || r.block === block) && (phase === 'ALL' || r.phase === phase) && (mou === 'ALL' || r.mouStatus === mou));
       microAtmFiltered = microAtmRaw.filter(r => (dist === 'ALL' || r.district === dist) && (block === 'ALL' || r.block === block));
       eDistrictFiltered = eDistrictRaw.filter(r => (dist === 'ALL' || r.district === dist) && (block === 'ALL' || r.block === block));
-
       document.getElementById('matmTabCount').textContent = microAtmFiltered.length.toLocaleString('en-IN');
       document.getElementById('edistTabCount').textContent = eDistrictFiltered.length.toLocaleString('en-IN');
-
-      updateKPIs(selectedMonth);
+      updateKPIs(m);
       dirtyTabs = { overview: true, geo: true, sarpanch: true, matm: true, edist: true };
       renderActiveTabContent();
     }
@@ -1398,26 +1170,17 @@
       else if (activeTab === 'edist' && dirtyTabs.edist) { renderEDistrictTab(); dirtyTabs.edist = false; }
     }
 
-    function isMouDone(r) {
-      return r.mouStatus === 'MOU COMPLETED' || r.mouStatus === 'COMPLETED' || r.mouStatus === 'YES' || r.mouStatus === 'SIGNED';
-    }
+    function isMouDone(r) { return ['MOU COMPLETED', 'COMPLETED', 'YES', 'SIGNED'].includes(r.mouStatus); }
 
-    function updateKPIs(selectedMonth) {
+    function updateKPIs(m) {
       const total = filteredData.length;
       let mouDone = 0, inactive3M = 0, downloadedCnt = 0, pawatiCnt = 0, overdue30Cnt = 0, activeCount = 0, totalTx = 0, totalAmt = 0;
-
       for (let i = 0; i < total; i++) {
         const r = filteredData[i];
-        if (isMouDone(r)) mouDone++;
-        if (r.inactive3M) inactive3M++;
-        if (r.noticeDownloaded) downloadedCnt++;
-        if (r.pawatiUploaded) pawatiCnt++;
+        if (isMouDone(r)) mouDone++; if (r.inactive3M) inactive3M++; if (r.noticeDownloaded) downloadedCnt++; if (r.pawatiUploaded) pawatiCnt++;
         if (r.noticeDownloaded && !r.pawatiUploaded && r.noticeDaysAgo !== null && r.noticeDaysAgo >= 30) overdue30Cnt++;
-        const m = getMetricsForRow(r, selectedMonth);
-        if (m.isActive) activeCount++;
-        totalTx += m.tx; totalAmt += m.amt;
+        const met = getMetricsForRow(r, m); if (met.isActive) activeCount++; totalTx += met.tx; totalAmt += met.amt;
       }
-
       document.getElementById('kpiTotalGPs').textContent = total.toLocaleString('en-IN');
       document.getElementById('kpiMouDone').textContent = mouDone.toLocaleString('en-IN');
       document.getElementById('kpiMouPct').textContent = total ? `${((mouDone / total) * 100).toFixed(1)}% MOU Completed` : '0%';
@@ -1426,10 +1189,9 @@
       document.getElementById('kpiInactive3M').textContent = inactive3M.toLocaleString('en-IN');
       document.getElementById('inactiveTabCount').textContent = inactive3M.toLocaleString('en-IN');
       document.getElementById('kpiTx').textContent = totalTx.toLocaleString('en-IN');
-      document.getElementById('kpiPeriodLabel1').textContent = selectedMonth === 'CUMULATIVE' ? 'Cumulative' : selectedMonth;
+      document.getElementById('kpiPeriodLabel1').textContent = m === 'CUMULATIVE' ? 'Cumulative' : m;
       document.getElementById('kpiAmt').textContent = '₹' + Math.round(totalAmt).toLocaleString('en-IN');
       document.getElementById('kpiAmtCr').textContent = `₹${(totalAmt / 10000000).toFixed(2)} Cr`;
-
       document.getElementById('trackTotalInactive').textContent = inactive3M.toLocaleString('en-IN');
       document.getElementById('trackNoticeDownloaded').textContent = downloadedCnt.toLocaleString('en-IN');
       document.getElementById('trackOverdue30').textContent = overdue30Cnt.toLocaleString('en-IN');
@@ -1437,99 +1199,55 @@
     }
 
     function buildSnapshotRows() {
-      const selectedDist = document.getElementById('filterDistrict').value;
-      const selectedMonth = document.getElementById('filterMonth').value;
-      const isBlockMode = selectedDist !== 'ALL';
-      const monthDivisor = selectedMonth === 'CUMULATIVE' ? getCumulativeMonthCount() : 1;
-
-      const map = {};
-      for (let i = 0; i < filteredData.length; i++) {
-        const r = filteredData[i];
-        const key = isBlockMode ? r.block : r.district;
-        if (!key) continue;
+      const selectedDist = document.getElementById('filterDistrict').value, selectedMonth = document.getElementById('filterMonth').value, isBlockMode = selectedDist !== 'ALL', monthDivisor = selectedMonth === 'CUMULATIVE' ? getCumulativeMonthCount() : 1, map = {};
+      filteredData.forEach(r => {
+        const key = isBlockMode ? r.block : r.district; if (!key) return;
         if (!map[key]) map[key] = { name: key, gpSet: new Set(), vleCount: 0, mouCompleted: 0, mouPending: 0, kioskBc: 0, digipay: 0, activeVle: 0, inactiveVle: 0, tx: 0, amt: 0 };
-        const g = map[key];
-        const metrics = getMetricsForRow(r, selectedMonth);
-        g.gpSet.add(r.gpCode || r.gp); g.vleCount++;
-        if (isMouDone(r)) g.mouCompleted++; else g.mouPending++;
+        const g = map[key], met = getMetricsForRow(r, selectedMonth);
+        g.gpSet.add(r.gpCode || r.gp); g.vleCount++; if (isMouDone(r)) g.mouCompleted++; else g.mouPending++;
         if (r.serviceType.includes('KIOSK') || r.serviceType.includes('BC')) g.kioskBc++; else g.digipay++;
-        if (metrics.isActive) g.activeVle++; else g.inactiveVle++;
-        g.tx += metrics.tx; g.amt += metrics.amt;
-      }
-
-      const list = Object.values(map).sort((a, b) => a.name.localeCompare(b.name)).map(g => {
-        const gpCount = g.gpSet.size || g.vleCount;
-        const activeDenom = g.activeVle * monthDivisor;
-        return {
-          name: g.name, gpCount, vleCount: g.vleCount, mouCompleted: g.mouCompleted, mouPending: g.mouPending,
-          kioskBc: g.kioskBc, digipay: g.digipay, activeVle: g.activeVle, inactiveVle: g.inactiveVle,
-          tx: Math.round(g.tx), amt: Math.round(g.amt),
-          vleMonthTx: activeDenom > 0 ? Math.round(g.tx / activeDenom) : 0,
-          vleMonthAmt: activeDenom > 0 ? Math.round(g.amt / activeDenom) : 0
-        };
+        if (met.isActive) g.activeVle++; else g.inactiveVle++; g.tx += met.tx; g.amt += met.amt;
       });
-
-      const totals = list.reduce((acc, row) => {
-        acc.gpCount += row.gpCount; acc.vleCount += row.vleCount; acc.mouCompleted += row.mouCompleted;
-        acc.mouPending += row.mouPending; acc.kioskBc += row.kioskBc; acc.digipay += row.digipay;
-        acc.activeVle += row.activeVle; acc.inactiveVle += row.inactiveVle; acc.tx += row.tx; acc.amt += row.amt;
-        return acc;
-      }, { gpCount: 0, vleCount: 0, mouCompleted: 0, mouPending: 0, kioskBc: 0, digipay: 0, activeVle: 0, inactiveVle: 0, tx: 0, amt: 0 });
-
-      const totActiveDenom = totals.activeVle * monthDivisor;
-      totals.vleMonthTx = totActiveDenom > 0 ? Math.round(totals.tx / totActiveDenom) : 0;
-      totals.vleMonthAmt = totActiveDenom > 0 ? Math.round(totals.amt / totActiveDenom) : 0;
+      const list = Object.values(map).sort((a, b) => a.name.localeCompare(b.name)).map(g => {
+        const gpCount = g.gpSet.size || g.vleCount, denom = g.activeVle * monthDivisor;
+        return { name: g.name, gpCount, vleCount: g.vleCount, mouCompleted: g.mouCompleted, mouPending: g.mouPending, kioskBc: g.kioskBc, digipay: g.digipay, activeVle: g.activeVle, inactiveVle: g.inactiveVle, tx: Math.round(g.tx), amt: Math.round(g.amt), vleMonthTx: denom > 0 ? Math.round(g.tx / denom) : 0, vleMonthAmt: denom > 0 ? Math.round(g.amt / denom) : 0 };
+      });
+      const totals = list.reduce((a, r) => { a.gpCount += r.gpCount; a.vleCount += r.vleCount; a.mouCompleted += r.mouCompleted; a.mouPending += r.mouPending; a.kioskBc += r.kioskBc; a.digipay += r.digipay; a.activeVle += r.activeVle; a.inactiveVle += r.inactiveVle; a.tx += r.tx; a.amt += r.amt; return a; }, { gpCount: 0, vleCount: 0, mouCompleted: 0, mouPending: 0, kioskBc: 0, digipay: 0, activeVle: 0, inactiveVle: 0, tx: 0, amt: 0 });
+      const totDenom = totals.activeVle * monthDivisor;
+      totals.vleMonthTx = totDenom > 0 ? Math.round(totals.tx / totDenom) : 0; totals.vleMonthAmt = totDenom > 0 ? Math.round(totals.amt / totDenom) : 0;
       return { isBlockMode, selectedMonth, monthDivisor, list, totals };
     }
 
     function renderSnapshotReport() {
       const { isBlockMode, selectedMonth, monthDivisor, list, totals } = buildSnapshotRows();
       document.getElementById('snapAreaColHeader').textContent = isBlockMode ? 'BLOCK NAME' : 'DISTRICT NAME';
-      document.getElementById('snapFormulaNote').innerHTML = selectedMonth === 'CUMULATIVE'
-        ? `Formula: Total Tx ÷ (Active VLE × <span class="font-bold text-indigo-700">${monthDivisor}</span> Months) | (Apr'25 = 0, May'25 = 1 se count)`
-        : `Formula (${selectedMonth}): Total Tx ÷ Active VLE | Total Amount ÷ Active VLE`;
+      document.getElementById('snapFormulaNote').innerHTML = selectedMonth === 'CUMULATIVE' ? `Formula: Total Tx ÷ (Active VLE × <span class="font-bold text-indigo-700">${monthDivisor}</span> Months) | (Apr'25 = 0, May'25 = 1 se count)` : `Formula (${selectedMonth}): Total Tx ÷ Active VLE | Total Amount ÷ Active VLE`;
       document.getElementById('snapReportTopHeader').textContent = selectedMonth === 'CUMULATIVE' ? `CUMMULATIVE REPORT 24 APR'25 ONWARDS` : `MONTHLY REPORT: ${selectedMonth.toUpperCase()}`;
-
-      const makeTotalRow = () => `<tr class="bg-slate-200 font-extrabold text-slate-950"><td class="text-center">TOTAL</td><td class="text-center">${list.length}</td><td class="text-center">${totals.gpCount}</td><td class="text-center">${totals.vleCount}</td><td class="text-center">${totals.mouCompleted}</td><td class="text-center">${totals.mouPending}</td><td class="text-center">${totals.kioskBc}</td><td class="text-center">${totals.digipay}</td><td class="text-center">${totals.activeVle}</td><td class="text-center">${totals.inactiveVle}</td><td class="text-center">${totals.tx.toLocaleString('en-IN')}</td><td class="text-center">${totals.amt.toLocaleString('en-IN')}</td><td class="text-center">${totals.vleMonthTx.toLocaleString('en-IN')}</td><td class="text-center">${totals.vleMonthAmt.toLocaleString('en-IN')}</td></tr>`;
-      const bodyRows = list.map((r, i) => `<tr class="hover:bg-blue-50/40"><td class="text-center font-semibold">${i + 1}</td><td class="font-bold text-slate-900">${r.name}</td><td class="text-center">${r.gpCount}</td><td class="text-center">${r.vleCount}</td><td class="text-center">${r.mouCompleted}</td><td class="text-center">${r.mouPending}</td><td class="text-center">${r.kioskBc}</td><td class="text-center">${r.digipay}</td><td class="text-center text-emerald-800 font-semibold">${r.activeVle}</td><td class="text-center text-rose-700 font-semibold">${r.inactiveVle}</td><td class="text-center font-semibold">${r.tx.toLocaleString('en-IN')}</td><td class="text-center font-semibold">${r.amt.toLocaleString('en-IN')}</td><td class="text-center font-bold text-indigo-800">${r.vleMonthTx.toLocaleString('en-IN')}</td><td class="text-center font-bold text-amber-800">${r.vleMonthAmt.toLocaleString('en-IN')}</td></tr>`).join('');
-      document.getElementById('snapshotTableBody').innerHTML = makeTotalRow() + bodyRows + (list.length > 0 ? makeTotalRow() : '');
+      const makeTot = () => `<tr class="bg-slate-200 font-extrabold text-slate-950"><td class="text-center">TOTAL</td><td class="text-center">${list.length}</td><td class="text-center">${totals.gpCount}</td><td class="text-center">${totals.vleCount}</td><td class="text-center">${totals.mouCompleted}</td><td class="text-center">${totals.mouPending}</td><td class="text-center">${totals.kioskBc}</td><td class="text-center">${totals.digipay}</td><td class="text-center">${totals.activeVle}</td><td class="text-center">${totals.inactiveVle}</td><td class="text-center">${totals.tx.toLocaleString('en-IN')}</td><td class="text-center">${totals.amt.toLocaleString('en-IN')}</td><td class="text-center">${totals.vleMonthTx.toLocaleString('en-IN')}</td><td class="text-center">${totals.vleMonthAmt.toLocaleString('en-IN')}</td></tr>`;
+      const body = list.map((r, i) => `<tr class="hover:bg-blue-50/40"><td class="text-center font-semibold">${i + 1}</td><td class="font-bold text-slate-900">${r.name}</td><td class="text-center">${r.gpCount}</td><td class="text-center">${r.vleCount}</td><td class="text-center">${r.mouCompleted}</td><td class="text-center">${r.mouPending}</td><td class="text-center">${r.kioskBc}</td><td class="text-center">${r.digipay}</td><td class="text-center text-emerald-800 font-semibold">${r.activeVle}</td><td class="text-center text-rose-700 font-semibold">${r.inactiveVle}</td><td class="text-center font-semibold">${r.tx.toLocaleString('en-IN')}</td><td class="text-center font-semibold">${r.amt.toLocaleString('en-IN')}</td><td class="text-center font-bold text-indigo-800">${r.vleMonthTx.toLocaleString('en-IN')}</td><td class="text-center font-bold text-amber-800">${r.vleMonthAmt.toLocaleString('en-IN')}</td></tr>`).join('');
+      document.getElementById('snapshotTableBody').innerHTML = makeTot() + body + (list.length ? makeTot() : '');
     }
 
     function printLandscapeContainer_(titleText, subText, containerId) {
-      const tableHtml = document.getElementById(containerId).innerHTML;
+      const html = document.getElementById(containerId).innerHTML;
       document.getElementById('dynamicPageStyle').innerHTML = `@page { size: A4 landscape; margin: 0; }`;
-      const wrapper = document.getElementById('dedicatedPrintWrapper');
-      wrapper.className = 'hidden landscape-report-print';
-      wrapper.innerHTML = `<div style="text-align:center; margin-bottom:8px;"><h2 style="font-size:15px; font-weight:bold; margin:0;">${titleText}</h2><p style="font-size:10px; color:#334155; margin:2px 0 0;">${subText} | Printed: ${new Date().toLocaleDateString('en-IN')}</p></div>${tableHtml}`;
-      setTimeout(() => {
-        window.print();
-        setTimeout(() => { wrapper.innerHTML = ''; document.getElementById('dynamicPageStyle').innerHTML = `@page { size: A4 portrait; margin: 0; }`; }, 500);
-      }, 100);
+      const w = document.getElementById('dedicatedPrintWrapper');
+      w.className = 'hidden landscape-report-print';
+      w.innerHTML = `<div style="text-align:center; margin-bottom:8px;"><h2 style="font-size:15px; font-weight:bold; margin:0;">${titleText}</h2><p style="font-size:10px; color:#334155; margin:2px 0 0;">${subText} | Printed: ${new Date().toLocaleDateString('en-IN')}</p></div>${html}`;
+      setTimeout(() => { window.print(); setTimeout(() => { w.innerHTML = ''; document.getElementById('dynamicPageStyle').innerHTML = `@page { size: A4 portrait; margin: 0; }`; }, 500); }, 100);
     }
-
     function printSnapshotLandscapePDF() { printLandscapeContainer_('ADSK REPORT - PHASE 1 TO 5', 'CSC SPV Chhattisgarh', 'snapshotTableContainer'); }
     function printMicroAtmLandscapePDF() { printLandscapeContainer_(document.getElementById('matmSummaryTitle').textContent, 'CSC SPV Chhattisgarh — Micro ATM Order Summary', 'matmSummaryTableContainer'); }
-    function printMicroAtmDetailLandscapePDF() {
-      const stFilter = document.getElementById('matmStatusFilter').value;
-      const cnt = document.getElementById('matmDetailCount').textContent;
-      printLandscapeContainer_('Micro ATM Order Report — Detailed VLE List', `Status: ${stFilter} | ${cnt}`, 'matmDetailTableContainer');
-    }
+    function printMicroAtmDetailLandscapePDF() { printLandscapeContainer_('Micro ATM Order Report — Detailed VLE List', `Status: ${document.getElementById('matmStatusFilter').value} | ${document.getElementById('matmDetailCount').textContent}`, 'matmDetailTableContainer'); }
     function printEDistrictLandscapePDF() { printLandscapeContainer_(document.getElementById('edistSummaryTitle').textContent, 'CSC SPV Chhattisgarh — E-District MIS Summary', 'edistSummaryTableContainer'); }
-    function printEDistrictDetailLandscapePDF() {
-      const idF = document.getElementById('edistIdStatusFilter').value;
-      const actF = document.getElementById('edistActStatusFilter').value;
-      const cnt = document.getElementById('edistDetailCount').textContent;
-      printLandscapeContainer_('E-District MIS — Detailed Records Report', `ID: ${idF} | Status: ${actF} | ${cnt}`, 'edistDetailTableContainer');
-    }
+    function printEDistrictDetailLandscapePDF() { printLandscapeContainer_('E-District MIS — Detailed Records Report', `ID: ${document.getElementById('edistIdStatusFilter').value} | Status: ${document.getElementById('edistActStatusFilter').value} | ${document.getElementById('edistDetailCount').textContent}`, 'edistDetailTableContainer'); }
 
     function exportSnapshotFormattedExcel() {
       const { isBlockMode, selectedMonth, list, totals } = buildSnapshotRows();
-      const areaLabel = isBlockMode ? 'BLOCK NAME' : 'DISTRICT NAME';
-      const topBanner = selectedMonth === 'CUMULATIVE' ? `CUMMULATIVE REPORT 24 APR'25 ONWARDS` : `MONTHLY REPORT: ${selectedMonth.toUpperCase()}`;
       const aoa = [
-        ['ADSK REPORT - PHASE 1 TO 5', '', '', '', '', '', 'TYPE OF SERVICE', '', topBanner, '', '', '', '', ''],
+        ['ADSK REPORT - PHASE 1 TO 5', '', '', '', '', '', 'TYPE OF SERVICE', '', selectedMonth === 'CUMULATIVE' ? `CUMMULATIVE REPORT 24 APR'25 ONWARDS` : `MONTHLY REPORT: ${selectedMonth.toUpperCase()}`, '', '', '', '', ''],
         ['', '', '', '', '', '', '', '', 'VLE ACTIVE/INACTIVE', '', 'TOTAL TRANSACTION', '', 'PER ACTIVE VLE / MONTH', ''],
-        ['SR.NO', areaLabel, 'NO. OF GP', 'NO. OF VLE', 'NO. OF MOU COMPLETED', 'NO. OF MOU PENDING', 'KIOSK BC', 'DIGIPAY', 'ACTIVE VLE', 'INACTIVE VLE', 'TRANSACTION', 'AMOUNT (Rs.)', 'TRANSACTION', 'AMOUNT (Rs.)'],
+        ['SR.NO', isBlockMode ? 'BLOCK NAME' : 'DISTRICT NAME', 'NO. OF GP', 'NO. OF VLE', 'NO. OF MOU COMPLETED', 'NO. OF MOU PENDING', 'KIOSK BC', 'DIGIPAY', 'ACTIVE VLE', 'INACTIVE VLE', 'TRANSACTION', 'AMOUNT (Rs.)', 'TRANSACTION', 'AMOUNT (Rs.)'],
         ['TOTAL', list.length, totals.gpCount, totals.vleCount, totals.mouCompleted, totals.mouPending, totals.kioskBc, totals.digipay, totals.activeVle, totals.inactiveVle, totals.tx, totals.amt, totals.vleMonthTx, totals.vleMonthAmt]
       ];
       list.forEach((r, idx) => aoa.push([idx + 1, r.name, r.gpCount, r.vleCount, r.mouCompleted, r.mouPending, r.kioskBc, r.digipay, r.activeVle, r.inactiveVle, r.tx, r.amt, r.vleMonthTx, r.vleMonthAmt]));
@@ -1537,86 +1255,56 @@
       const ws = XLSX.utils.aoa_to_sheet(aoa);
       ws['!merges'] = [{ s:{r:0,c:0}, e:{r:1,c:5} }, { s:{r:0,c:6}, e:{r:1,c:7} }, { s:{r:0,c:8}, e:{r:0,c:13} }, { s:{r:1,c:8}, e:{r:1,c:9} }, { s:{r:1,c:10}, e:{r:1,c:11} }, { s:{r:1,c:12}, e:{r:1,c:13} }];
       applyExcelCurrencyFormat(ws, [11, 13], 3);
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, 'ADSK_Report');
+      const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'ADSK_Report');
       XLSX.writeFile(wb, `ADSK_Phase_1_to_5_Report_${selectedMonth}_${new Date().toISOString().slice(0, 10)}.xlsx`);
     }
 
-    function computeTopVleList() {
-      const level = document.getElementById('topVleLevel').value;
-      const periodMode = document.getElementById('topVlePeriod').value;
-      const topN = Number(document.getElementById('topVleCount').value) || 3;
-      const metric = document.getElementById('topVleMetric').value;
-      const periods = periodMode === 'ALL_MONTHS' ? availableMonths : [periodMode];
-      const outputRows = [];
+    function exportFilteredExcel() {
+      const ws = XLSX.utils.json_to_sheet(filteredData.map((r, i) => ({ S_No: i + 1, District: r.district, Block: r.block, GP: r.gp, GP_Code: r.gpCode, CSC_ID: r.cscId, VLE: r.vleName, Phase: r.phase, MoU: r.mouStatus, Service: r.serviceType, Cum_Tx: r.cumTx, Cum_Amt: Math.round(r.cumAmt), Inactive_3M: r.inactive3M ? 'YES' : 'NO' })));
+      applyExcelCurrencyFormat(ws, [11], 1);
+      const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Filtered_ADSK');
+      XLSX.writeFile(wb, `ADSK_Full_Export_${new Date().toISOString().slice(0, 10)}.xlsx`);
+    }
 
+    function computeTopVleList() {
+      const level = document.getElementById('topVleLevel').value, periodMode = document.getElementById('topVlePeriod').value, topN = Number(document.getElementById('topVleCount').value) || 3, metric = document.getElementById('topVleMetric').value;
+      const periods = periodMode === 'ALL_MONTHS' ? availableMonths : [periodMode], out = [];
       periods.forEach(pLabel => {
         const mIdx = pLabel === 'CUMULATIVE' ? -1 : availableMonths.indexOf(pLabel);
-        const enriched = filteredData.map(r => {
-          const tx = mIdx === -1 ? r.cumTx : (r.monthly[mIdx] ? r.monthly[mIdx].tx : 0);
-          const amt = mIdx === -1 ? r.cumAmt : (r.monthly[mIdx] ? r.monthly[mIdx].amt : 0);
-          return { ref: r, pTx: tx, pAmt: amt, periodLabel: pLabel };
-        }).filter(x => x.pTx > 0 || x.pAmt > 0);
-
+        const enriched = filteredData.map(r => ({ ref: r, pTx: mIdx === -1 ? r.cumTx : (r.monthly[mIdx]?.tx || 0), pAmt: mIdx === -1 ? r.cumAmt : (r.monthly[mIdx]?.amt || 0), periodLabel: pLabel })).filter(x => x.pTx > 0 || x.pAmt > 0);
         const sortFn = (a, b) => metric === 'AMT' ? (b.pAmt - a.pAmt) : (b.pTx - a.pTx);
-        if (level === 'OVERALL') {
-          enriched.sort(sortFn).slice(0, topN).forEach((item, idx) => outputRows.push({ rank: idx + 1, ...item.ref, pTx: item.pTx, pAmt: item.pAmt, periodLabel: item.periodLabel }));
-        } else {
+        if (level === 'OVERALL') enriched.sort(sortFn).slice(0, topN).forEach((item, idx) => out.push({ rank: idx + 1, ...item.ref, pTx: item.pTx, pAmt: item.pAmt, periodLabel: item.periodLabel }));
+        else {
           const groups = {};
-          enriched.forEach(item => {
-            const gKey = level === 'BLOCK' ? `${item.ref.district}||${item.ref.block}` : item.ref.district;
-            if (!groups[gKey]) groups[gKey] = [];
-            groups[gKey].push(item);
-          });
-          Object.keys(groups).sort((a, b) => a.localeCompare(b)).forEach(gKey => {
-            groups[gKey].sort(sortFn).slice(0, topN).forEach((item, idx) => outputRows.push({ rank: idx + 1, ...item.ref, pTx: item.pTx, pAmt: item.pAmt, periodLabel: item.periodLabel }));
-          });
+          enriched.forEach(item => { const k = level === 'BLOCK' ? `${item.ref.district}||${item.ref.block}` : item.ref.district; (groups[k] = groups[k] || []).push(item); });
+          Object.keys(groups).sort((a, b) => a.localeCompare(b)).forEach(k => groups[k].sort(sortFn).slice(0, topN).forEach((item, idx) => out.push({ rank: idx + 1, ...item.ref, pTx: item.pTx, pAmt: item.pAmt, periodLabel: item.periodLabel })));
         }
       });
-      return outputRows;
+      return out;
     }
 
     function renderTopVleSection() {
       const list = computeTopVleList();
-      const level = document.getElementById('topVleLevel').value;
-      const periodMode = document.getElementById('topVlePeriod').value;
-      const topN = document.getElementById('topVleCount').value;
-      document.getElementById('topVleSummaryLabel').textContent = `Showing Top ${topN} (${level}) — ${periodMode} | Total: ${list.length.toLocaleString('en-IN')}`;
-      document.getElementById('topVleTableBody').innerHTML = list.slice(0, 200).map(r => `
-        <tr class="hover:bg-emerald-50/40">
-          <td class="p-2.5 font-extrabold text-indigo-800">#${r.rank}</td>
-          <td class="p-2.5 font-semibold text-blue-800">${r.periodLabel}</td>
-          <td class="p-2.5 font-bold text-slate-800">${r.district}</td>
-          <td class="p-2.5 text-slate-600">${r.block}</td>
-          <td class="p-2.5 font-semibold text-slate-800">${r.gp} <span class="text-slate-400">(${r.gpCode})</span></td>
-          <td class="p-2.5"><button onclick="openVleScorecard('${r.gpCode.replace(/'/g, "\\'")}', '${r.cscId.replace(/'/g, "\\'")}')" class="font-bold text-indigo-900 hover:underline text-left">${r.vleName}</button></td>
-          <td class="p-2.5 text-right font-extrabold text-blue-700">${r.pTx.toLocaleString('en-IN')}</td>
-          <td class="p-2.5 text-right font-bold text-emerald-700">₹${Math.round(r.pAmt).toLocaleString('en-IN')}</td>
-        </tr>`).join('') || '<tr><td colspan="8" class="p-4 text-center text-slate-400">No transaction records found.</td></tr>';
+      document.getElementById('topVleSummaryLabel').textContent = `Showing Top ${document.getElementById('topVleCount').value} (${document.getElementById('topVleLevel').value}) — ${document.getElementById('topVlePeriod').value} | Total: ${list.length.toLocaleString('en-IN')}`;
+      document.getElementById('topVleTableBody').innerHTML = list.slice(0, 200).map(r => `<tr class="hover:bg-emerald-50/40"><td class="p-2.5 font-extrabold text-indigo-800">#${r.rank}</td><td class="p-2.5 font-semibold text-blue-800">${r.periodLabel}</td><td class="p-2.5 font-bold text-slate-800">${r.district}</td><td class="p-2.5 text-slate-600">${r.block}</td><td class="p-2.5 font-semibold text-slate-800">${r.gp} <span class="text-slate-400">(${r.gpCode})</span></td><td class="p-2.5"><button onclick="openVleScorecard('${r.gpCode.replace(/'/g, "\\'")}', '${r.cscId.replace(/'/g, "\\'")}')" class="font-bold text-indigo-900 hover:underline text-left">${r.vleName}</button></td><td class="p-2.5 text-right font-extrabold text-blue-700">${r.pTx.toLocaleString('en-IN')}</td><td class="p-2.5 text-right font-bold text-emerald-700">₹${Math.round(r.pAmt).toLocaleString('en-IN')}</td></tr>`).join('') || '<tr><td colspan="8" class="p-4 text-center text-slate-400">No transaction records found.</td></tr>';
     }
 
     function downloadTopVlesExcel() {
-      const list = computeTopVleList();
-      if (!list.length) { alert("Download ke liye koi Top VLE record nahi hai."); return; }
+      const list = computeTopVleList(); if (!list.length) { alert("Download ke liye koi Top VLE record nahi hai."); return; }
       const ws = XLSX.utils.json_to_sheet(list.map(r => ({ Rank: r.rank, Period: r.periodLabel, District: r.district, Block: r.block, GP: r.gp, GP_Code: r.gpCode, VLE: r.vleName, MoU: r.mouStatus, Tx: r.pTx, Amount: Math.round(r.pAmt) })));
       applyExcelCurrencyFormat(ws, [9], 1);
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, 'Top_Transacting_VLEs');
+      const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Top_Transacting_VLEs');
       XLSX.writeFile(wb, `Top_Transacting_VLEs_${new Date().toISOString().slice(0, 10)}.xlsx`);
     }
 
     function renderTrendChart() {
       if (typeof Chart === 'undefined') return;
-      const labels = availableMonths;
-      const txSeries = new Array(labels.length).fill(0);
-      const activeSeries = new Array(labels.length).fill(0);
+      const labels = availableMonths, txSeries = new Array(labels.length).fill(0), activeSeries = new Array(labels.length).fill(0);
       filteredData.forEach(r => r.monthly.forEach((m, i) => { if (i < labels.length) { txSeries[i] += m.tx; if (m.status === 'ACTIVE') activeSeries[i]++; } }));
-      const canvas = document.getElementById('trendChart');
-      if (!canvas) return;
+      const canvas = document.getElementById('trendChart'); if (!canvas) return;
       if (trendChartInstance) trendChartInstance.destroy();
       trendChartInstance = new Chart(canvas.getContext('2d'), {
-        type: 'bar',
-        data: { labels, datasets: [
+        type: 'bar', data: { labels, datasets: [
           { label: 'Monthly Transactions', data: txSeries, backgroundColor: 'rgba(30,58,138,0.78)', borderRadius: 4, yAxisID: 'y', order: 2 },
           { label: 'Active VLEs', data: activeSeries, type: 'line', borderColor: '#059669', backgroundColor: '#059669', borderWidth: 2.5, pointRadius: 4, tension: 0.3, yAxisID: 'y1', order: 1 }
         ]},
@@ -1628,49 +1316,24 @@
     function onGeoSortDropdown() { const [key, dir] = document.getElementById('geoSortSelect').value.split('_'); geoSortState = { key, dir }; renderGeoTable(); }
 
     function renderGeoTable() {
-      const selectedDist = document.getElementById('filterDistrict').value;
-      const selectedMonth = document.getElementById('filterMonth').value;
-      const search = document.getElementById('geoSearch').value.toLowerCase();
-      const isBlockMode = selectedDist !== 'ALL';
+      const selectedDist = document.getElementById('filterDistrict').value, selectedMonth = document.getElementById('filterMonth').value, search = document.getElementById('geoSearch').value.toLowerCase(), isBlockMode = selectedDist !== 'ALL';
       document.getElementById('geoTableTitle').textContent = isBlockMode ? `Block-Wise Performance Summary — ${selectedDist} (${selectedMonth})` : `District-Wise Performance Summary — Chhattisgarh State (${selectedMonth})`;
-
       const map = {};
       filteredData.forEach(r => {
-        const key = isBlockMode ? r.block : r.district;
-        if (!key) return;
+        const key = isBlockMode ? r.block : r.district; if (!key) return;
         if (!map[key]) map[key] = { name: key, gps: 0, mou: 0, active: 0, inactive: 0, inact3m: 0, downloaded: 0, pawati: 0, tx: 0, amt: 0 };
-        const m = getMetricsForRow(r, selectedMonth);
-        map[key].gps++; if (isMouDone(r)) map[key].mou++; if (m.isActive) map[key].active++; else map[key].inactive++;
+        const met = getMetricsForRow(r, selectedMonth);
+        map[key].gps++; if (isMouDone(r)) map[key].mou++; if (met.isActive) map[key].active++; else map[key].inactive++;
         if (r.inactive3M) map[key].inact3m++; if (r.noticeDownloaded) map[key].downloaded++; if (r.pawatiUploaded) map[key].pawati++;
-        map[key].tx += m.tx; map[key].amt += m.amt;
+        map[key].tx += met.tx; map[key].amt += met.amt;
       });
-
-      const rows = Object.values(map).map(item => ({ ...item, actPct: item.gps ? (item.active / item.gps) * 100 : 0 }))
-        .filter(item => item.name.toLowerCase().includes(search))
-        .sort((a, b) => geoSortState.key === 'name' ? (geoSortState.dir === 'asc' ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name)) : (geoSortState.dir === 'asc' ? a[geoSortState.key] - b[geoSortState.key] : b[geoSortState.key] - a[geoSortState.key]));
-
-      document.getElementById('geoTableBody').innerHTML = rows.map((item, idx) => `
-        <tr class="hover:bg-blue-50/40">
-          <td class="p-2.5 font-semibold text-slate-500">${idx + 1}</td>
-          <td class="p-2.5 font-bold text-indigo-800">${item.name}</td>
-          <td class="p-2.5 text-right font-semibold">${item.gps.toLocaleString('en-IN')}</td>
-          <td class="p-2.5 text-right text-indigo-700 font-semibold">${item.mou.toLocaleString('en-IN')}</td>
-          <td class="p-2.5 text-right text-emerald-700 font-bold">${item.active.toLocaleString('en-IN')}</td>
-          <td class="p-2.5 text-right text-amber-700 font-bold">${item.inactive.toLocaleString('en-IN')}</td>
-          <td class="p-2.5 text-right font-semibold">${item.actPct.toFixed(1)}%</td>
-          <td class="p-2.5 text-right text-rose-600 font-bold">${item.inact3m.toLocaleString('en-IN')}</td>
-          <td class="p-2.5 text-right text-blue-700 font-bold">${item.downloaded.toLocaleString('en-IN')}</td>
-          <td class="p-2.5 text-right text-emerald-700 font-bold">${item.pawati.toLocaleString('en-IN')}</td>
-          <td class="p-2.5 text-right font-bold text-slate-900">${item.tx.toLocaleString('en-IN')}</td>
-          <td class="p-2.5 text-right font-semibold">₹${Math.round(item.amt).toLocaleString('en-IN')}</td>
-        </tr>`).join('');
-
+      const rows = Object.values(map).map(item => ({ ...item, actPct: item.gps ? (item.active / item.gps) * 100 : 0 })).filter(item => item.name.toLowerCase().includes(search)).sort((a, b) => geoSortState.key === 'name' ? (geoSortState.dir === 'asc' ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name)) : (geoSortState.dir === 'asc' ? a[geoSortState.key] - b[geoSortState.key] : b[geoSortState.key] - a[geoSortState.key]));
+      document.getElementById('geoTableBody').innerHTML = rows.map((item, idx) => `<tr class="hover:bg-blue-50/40"><td class="p-2.5 font-semibold text-slate-500">${idx + 1}</td><td class="p-2.5 font-bold text-indigo-800">${item.name}</td><td class="p-2.5 text-right font-semibold">${item.gps.toLocaleString('en-IN')}</td><td class="p-2.5 text-right text-indigo-700 font-semibold">${item.mou.toLocaleString('en-IN')}</td><td class="p-2.5 text-right text-emerald-700 font-bold">${item.active.toLocaleString('en-IN')}</td><td class="p-2.5 text-right text-amber-700 font-bold">${item.inactive.toLocaleString('en-IN')}</td><td class="p-2.5 text-right font-semibold">${item.actPct.toFixed(1)}%</td><td class="p-2.5 text-right text-rose-600 font-bold">${item.inact3m.toLocaleString('en-IN')}</td><td class="p-2.5 text-right text-blue-700 font-bold">${item.downloaded.toLocaleString('en-IN')}</td><td class="p-2.5 text-right text-emerald-700 font-bold">${item.pawati.toLocaleString('en-IN')}</td><td class="p-2.5 text-right font-bold text-slate-900">${item.tx.toLocaleString('en-IN')}</td><td class="p-2.5 text-right font-semibold">₹${Math.round(item.amt).toLocaleString('en-IN')}</td></tr>`).join('');
       document.getElementById('geoMobileCards').innerHTML = rows.map((item, idx) => `<div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50/70 text-xs"><strong>${idx + 1}. ${item.name}</strong> — Active: ${item.active}/${item.gps} | Tx: ${item.tx.toLocaleString('en-IN')}</div>`).join('');
     }
 
     function renderSarpanchTable() {
-      const mode = document.getElementById('sarpanchFilterType').value;
-      const q = document.getElementById('gpSearchInput').value.toLowerCase();
+      const mode = document.getElementById('sarpanchFilterType').value, q = document.getElementById('gpSearchInput').value.toLowerCase();
       sarpanchCurrentList = filteredData.filter(r => {
         if (mode === '3M_INACTIVE' && !r.inactive3M) return false;
         if (mode === 'NEVER_TX' && r.cumTx > 0) return false;
@@ -1680,35 +1343,31 @@
         if (mode === 'OVERDUE_30' && !(r.noticeDownloaded && !r.pawatiUploaded && r.noticeDaysAgo !== null && r.noticeDaysAgo >= 30)) return false;
         if (mode === 'NOTICE_DOWNLOADED' && !(r.noticeDownloaded && !r.pawatiUploaded)) return false;
         if (mode === 'PAWATI_UPLOADED' && !r.pawatiUploaded) return false;
-        if (q && !`${r.gp} ${r.gpCode} ${r.cscId} ${r.vleName} ${r.block}`.toLowerCase().includes(q)) return false;
-        return true;
+        return !q || `${r.gp} ${r.gpCode} ${r.cscId} ${r.vleName} ${r.block}`.toLowerCase().includes(q);
       });
       document.getElementById('sarpanchResultCount').textContent = `Showing ${sarpanchCurrentList.length.toLocaleString('en-IN')} Gram Panchayats`;
       const slice = sarpanchCurrentList.slice(0, 300);
-
       document.getElementById('sarpanchTableBody').innerHTML = slice.map((r, i) => {
         const badges = r.monthly.slice(-3).map(m => `<span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold ${m.status === 'ACTIVE' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${m.month}: ${m.tx}</span>`).join(' ');
-        const statusBadge = r.pawatiUploaded ? `<span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-bold text-[10px]">✓ Pawati Uploaded</span>` : r.noticeDownloaded ? `<span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded font-bold text-[10px]">Notice Downloaded</span>` : `<span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">Pending</span>`;
-        const pawatiAction = r.pawatiUploaded ? `<a href="${r.pawatiUrl}" target="_blank" class="bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg text-[11px] font-bold">View Pawati</a>` : `<button onclick="openPawatiByIdx(${i})" class="bg-amber-600 text-white px-2.5 py-1.5 rounded-lg text-[11px] font-bold">Upload Pawati</button>`;
-        return `<tr class="hover:bg-rose-50/40"><td class="p-2.5"><div class="font-bold">${r.district}</div><div class="text-slate-500">${r.block}</div></td><td class="p-2.5"><div class="font-bold text-indigo-900">${r.gp}</div><div class="text-[11px] text-slate-500">${r.gpCode}</div></td><td class="p-2.5"><button onclick="openVleScorecard('${r.gpCode.replace(/'/g, "\\'")}', '${r.cscId.replace(/'/g, "\\'")}')" class="font-semibold text-indigo-900 hover:underline">${r.vleName}</button><div class="text-[11px] font-mono text-slate-500">${r.cscId}</div></td><td class="p-2.5 whitespace-nowrap">${badges}</td><td class="p-2.5 whitespace-nowrap">${statusBadge}</td><td class="p-2.5 whitespace-nowrap sticky right-0 bg-white border-l border-slate-200"><div class="flex items-center justify-center gap-1.5"><button onclick="openNoticeByIdx(${i})" class="bg-rose-600 text-white px-2.5 py-1.5 rounded-lg text-[11px] font-bold">Notice PDF</button>${pawatiAction}</div></td></tr>`;
+        const stBadge = r.pawatiUploaded ? `<span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-bold text-[10px]">✓ Pawati Uploaded</span>` : r.noticeDownloaded ? `<span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded font-bold text-[10px]">Notice Downloaded</span>` : `<span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">Pending</span>`;
+        const pAct = r.pawatiUploaded ? `<a href="${r.pawatiUrl}" target="_blank" class="bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg text-[11px] font-bold">View Pawati</a>` : `<button onclick="openPawatiByIdx(${i})" class="bg-amber-600 text-white px-2.5 py-1.5 rounded-lg text-[11px] font-bold">Upload Pawati</button>`;
+        return `<tr class="hover:bg-rose-50/40"><td class="p-2.5"><div class="font-bold">${r.district}</div><div class="text-slate-500">${r.block}</div></td><td class="p-2.5"><div class="font-bold text-indigo-900">${r.gp}</div><div class="text-[11px] text-slate-500">${r.gpCode}</div></td><td class="p-2.5"><button onclick="openVleScorecard('${r.gpCode.replace(/'/g, "\\'")}', '${r.cscId.replace(/'/g, "\\'")}')" class="font-semibold text-indigo-900 hover:underline">${r.vleName}</button><div class="text-[11px] font-mono text-slate-500">${r.cscId}</div></td><td class="p-2.5 whitespace-nowrap">${badges}</td><td class="p-2.5 whitespace-nowrap">${stBadge}</td><td class="p-2.5 whitespace-nowrap sticky right-0 bg-white border-l border-slate-200"><div class="flex items-center justify-center gap-1.5"><button onclick="openNoticeByIdx(${i})" class="bg-rose-600 text-white px-2.5 py-1.5 rounded-lg text-[11px] font-bold">Notice PDF</button>${pAct}</div></td></tr>`;
       }).join('');
       document.getElementById('sarpanchMobileCards').innerHTML = slice.map((r, i) => `<div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50/60 text-xs"><strong>${r.gp}</strong> (${r.vleName}) <button onclick="openNoticeByIdx(${i})" class="bg-rose-600 text-white px-2 py-1 rounded ml-2">Notice</button></div>`).join('');
     }
 
-    // TAB 4: MICRO ATM
     function getMatmBadgeColor(status) {
       const s = String(status || '').toUpperCase();
-      if (s.includes('DELIVERED') || s.includes('DEPLOYED') || s.includes('COMPLETED') || s.includes('ORDERED') || s.includes('AVAILABLE') || s.includes('YES') || s.includes('DONE') || s.includes('APPROVED')) return 'bg-emerald-100 text-emerald-800 border-emerald-200';
-      if (s.includes('PENDING') || s.includes('NOT') || s.includes('NO') || s.includes('REJECT') || s.includes('CANCEL')) return 'bg-rose-100 text-rose-800 border-rose-200';
+      if (['DELIVERED', 'DEPLOYED', 'COMPLETED', 'ORDERED', 'AVAILABLE', 'YES', 'DONE', 'APPROVED'].some(k => s.includes(k))) return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+      if (['PENDING', 'NOT', 'NO', 'REJECT', 'CANCEL'].some(k => s.includes(k))) return 'bg-rose-100 text-rose-800 border-rose-200';
       return 'bg-amber-100 text-amber-900 border-amber-200';
     }
-    function isMatmPositiveStatus(status) { const s = String(status || '').toUpperCase(); return !s.includes('NOT') && !s.includes('PENDING') && (s.includes('ORDER') || s.includes('DELIVER') || s.includes('DEPLOY') || s.includes('COMPLET') || s.includes('AVAIL') || s === 'YES' || s.includes('DONE')); }
+    function isMatmPositiveStatus(status) { const s = String(status || '').toUpperCase(); return !s.includes('NOT') && !s.includes('PENDING') && ['ORDER', 'DELIVER', 'DEPLOY', 'COMPLET', 'AVAIL', 'YES', 'DONE'].some(k => s.includes(k)); }
     function isMatmPendingStatus(status) { const s = String(status || '').toUpperCase(); return s.includes('PENDING') || s.includes('NOT') || s === 'NO'; }
     function setMatmQuickStatusFilter(mode) { const sel = document.getElementById('matmStatusFilter'); if ([...sel.options].some(o => o.value === '__' + mode)) { sel.value = '__' + mode; renderMicroAtmDetailList(); } }
 
     function renderMicroAtmTab() {
-      const total = microAtmFiltered.length;
-      const statusCounts = {};
+      const total = microAtmFiltered.length, statusCounts = {};
       let orderedCnt = 0, pendingCnt = 0;
       microAtmFiltered.forEach(r => { const st = r.orderStatus || 'PENDING'; statusCounts[st] = (statusCounts[st] || 0) + 1; if (isMatmPositiveStatus(st)) orderedCnt++; else if (isMatmPendingStatus(st)) pendingCnt++; });
       document.getElementById('matmKpiTotal').textContent = total.toLocaleString('en-IN');
@@ -1717,23 +1376,16 @@
       document.getElementById('matmKpiPending').textContent = pendingCnt.toLocaleString('en-IN');
       document.getElementById('matmKpiPendingPct').textContent = total ? `${((pendingCnt / total) * 100).toFixed(1)}% of Total` : '0%';
       document.getElementById('matmKpiOther').textContent = Math.max(0, total - orderedCnt - pendingCnt).toLocaleString('en-IN');
-
       const uniqueStatuses = Object.keys(statusCounts).sort((a, b) => statusCounts[b] - statusCounts[a]);
-      const sel = document.getElementById('matmStatusFilter');
-      const prevVal = sel.value;
+      const sel = document.getElementById('matmStatusFilter'), prevVal = sel.value;
       sel.innerHTML = `<option value="ALL">All Micro ATM Order Status (${total})</option><option value="__ORDERED">Group: Ordered / Completed (${orderedCnt})</option><option value="__PENDING">Group: Pending / Not Ordered (${pendingCnt})</option>` + uniqueStatuses.map(st => `<option value="${st}">${st} (${statusCounts[st]})</option>`).join('');
       if ([...sel.options].some(o => o.value === prevVal)) sel.value = prevVal;
-
       document.getElementById('matmStatusPills').innerHTML = uniqueStatuses.map(st => `<button onclick="document.getElementById('matmStatusFilter').value='${st.replace(/'/g, "\\'")}'; renderMicroAtmDetailList();" class="border px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-2 ${getMatmBadgeColor(st)}"><span>${st}</span><span class="bg-white/80 text-slate-900 px-1.5 rounded font-extrabold">${statusCounts[st]}</span></button>`).join('');
-
-      const selectedDist = document.getElementById('filterDistrict').value;
-      const isBlockMode = selectedDist !== 'ALL';
-      document.getElementById('matmSummaryTitle').textContent = isBlockMode ? `Block-Wise Micro ATM Order Status Summary — ${selectedDist}` : `District-Wise Micro ATM Order Status Summary — State`;
-
+      const isBlockMode = document.getElementById('filterDistrict').value !== 'ALL';
+      document.getElementById('matmSummaryTitle').textContent = isBlockMode ? `Block-Wise Micro ATM Order Status Summary — ${document.getElementById('filterDistrict').value}` : `District-Wise Micro ATM Order Status Summary — State`;
       const areaMap = {};
-      microAtmFiltered.forEach(r => { const key = isBlockMode ? r.block : r.district; if (!key) return; if (!areaMap[key]) areaMap[key] = { name: key, total: 0, byStatus: {} }; areaMap[key].total++; const st = r.orderStatus || 'PENDING'; areaMap[key].byStatus[st] = (areaMap[key].byStatus[st] || 0) + 1; });
+      microAtmFiltered.forEach(r => { const k = isBlockMode ? r.block : r.district; if (!k) return; if (!areaMap[k]) areaMap[k] = { name: k, total: 0, byStatus: {} }; areaMap[k].total++; const st = r.orderStatus || 'PENDING'; areaMap[k].byStatus[st] = (areaMap[k].byStatus[st] || 0) + 1; });
       const areaList = Object.values(areaMap).sort((a, b) => a.name.localeCompare(b.name));
-
       document.getElementById('matmSummaryHead').innerHTML = `<tr><th class="p-2.5">S.No</th><th class="p-2.5">${isBlockMode ? 'Block Name' : 'District Name'}</th><th class="p-2.5 text-right">Total</th>${uniqueStatuses.map(st => `<th class="p-2.5 text-right">${st}</th>`).join('')}</tr>`;
       const totRow = areaList.length ? `<tr class="bg-slate-200 font-extrabold text-slate-950"><td class="p-2.5">TOTAL</td><td class="p-2.5">${areaList.length}</td><td class="p-2.5 text-right">${total.toLocaleString('en-IN')}</td>${uniqueStatuses.map(st => `<td class="p-2.5 text-right">${statusCounts[st] || 0}</td>`).join('')}</tr>` : '';
       document.getElementById('matmSummaryBody').innerHTML = totRow + areaList.map((a, idx) => `<tr class="hover:bg-indigo-50/40"><td class="p-2.5 text-slate-500">${idx + 1}</td><td class="p-2.5 font-bold">${a.name}</td><td class="p-2.5 text-right font-extrabold text-indigo-900">${a.total}</td>${uniqueStatuses.map(st => `<td class="p-2.5 text-right">${a.byStatus[st] || 0}</td>`).join('')}</tr>`).join('');
@@ -1741,15 +1393,8 @@
     }
 
     function renderMicroAtmDetailList() {
-      const q = document.getElementById('matmSearchInput').value.trim().toLowerCase();
-      const stFilter = document.getElementById('matmStatusFilter').value;
-      const list = microAtmFiltered.filter(r => {
-        if (stFilter === '__ORDERED' && !isMatmPositiveStatus(r.orderStatus)) return false;
-        if (stFilter === '__PENDING' && !isMatmPendingStatus(r.orderStatus)) return false;
-        if (stFilter !== 'ALL' && !stFilter.startsWith('__') && r.orderStatus !== stFilter) return false;
-        if (q && !`${r.district} ${r.block} ${r.gp} ${r.gpCode} ${r.cscId} ${r.vleName} ${r.orderStatus}`.toLowerCase().includes(q)) return false;
-        return true;
-      });
+      const q = document.getElementById('matmSearchInput').value.trim().toLowerCase(), stFilter = document.getElementById('matmStatusFilter').value;
+      const list = microAtmFiltered.filter(r => (stFilter !== '__ORDERED' || isMatmPositiveStatus(r.orderStatus)) && (stFilter !== '__PENDING' || isMatmPendingStatus(r.orderStatus)) && (stFilter === 'ALL' || stFilter.startsWith('__') || r.orderStatus === stFilter) && (!q || `${r.district} ${r.block} ${r.gp} ${r.gpCode} ${r.cscId} ${r.vleName} ${r.orderStatus}`.toLowerCase().includes(q)));
       document.getElementById('matmDetailCount').textContent = `Showing ${list.length.toLocaleString('en-IN')} records`;
       document.getElementById('matmDetailBody').innerHTML = list.slice(0, 300).map((r, idx) => `<tr class="hover:bg-slate-50"><td class="p-2.5 text-slate-500">${idx + 1}</td><td class="p-2.5 font-bold">${r.district}</td><td class="p-2.5">${r.block}</td><td class="p-2.5 font-semibold text-indigo-950">${r.gp} (${r.gpCode})</td><td class="p-2.5 font-mono">${r.cscId}</td><td class="p-2.5">${r.vleName}</td><td class="p-2.5"><span class="inline-block border px-2 py-0.5 rounded text-[11px] font-bold ${getMatmBadgeColor(r.orderStatus)}">${r.orderStatus}</span></td><td class="p-2.5 text-slate-500">${r.remarks || '-'}</td></tr>`).join('');
     }
@@ -1757,72 +1402,29 @@
     function exportMicroAtmExcel() {
       if (!microAtmFiltered.length) { alert("Export ke liye data nahi hai."); return; }
       const ws = XLSX.utils.json_to_sheet(microAtmFiltered.map((r, i) => ({ S_No: i + 1, District: r.district, Block: r.block, GP: r.gp, GP_Code: r.gpCode, CSC_ID: r.cscId, VLE: r.vleName, Order_Status_Col_J: r.orderStatus, Remarks: r.remarks })));
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, 'Micro_ATM_Order_Report');
+      const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Micro_ATM_Order_Report');
       XLSX.writeFile(wb, `Micro_ATM_Order_Report_${new Date().toISOString().slice(0, 10)}.xlsx`);
     }
 
-    // TAB 5: E-DISTRICT (1 to 5 Upgrades)
-    function isEdistIdCreated(r) {
-      const s = String(r.idStatus || '').toUpperCase();
-      if (s.includes('NOT') || s.includes('PENDING') || s.includes('REJECT') || s === 'NO') return false;
-      return s.includes('CREAT') || s.includes('YES') || s.includes('DONE') || s.includes('ACTIVE') || s.includes('APPROV') || s.includes('MAP') || (r.eDistrictId && r.eDistrictId.length > 0 && r.eDistrictId !== '-');
-    }
-    function isEdistActive(r) {
-      const s = String(r.activeStatus || '').toUpperCase();
-      if (s.includes('INACTIVE') || s.includes('NOT') || s === 'NO') return false;
-      return s.includes('ACTIVE') || s === 'YES' || r.txn > 0;
-    }
-    function isDormantEdistId(r) { return isEdistIdCreated(r) && r.txn === 0; }
-    function isAdskActiveButEdistInactive(r) {
-      if (isEdistActive(r)) return false;
-      const m = rawData.find(x => (r.cscId && x.cscId.toLowerCase() === r.cscId.toLowerCase()) || (r.gpCode && x.gpCode.toLowerCase() === r.gpCode.toLowerCase()));
-      return !!(m && m.isCumActive);
-    }
-
-    function resetEdistFilters() {
-      document.getElementById('edistIdStatusFilter').value = 'ALL';
-      document.getElementById('edistActStatusFilter').value = 'ALL';
-      document.getElementById('edistSearchInput').value = '';
-      renderEDistrictDetailList();
-    }
-    function setEdistQuickFilter(mode) {
-      if (mode === 'CREATED') { document.getElementById('edistIdStatusFilter').value = '__CREATED'; document.getElementById('edistActStatusFilter').value = 'ALL'; }
-      else if (mode === 'ACTIVE') { document.getElementById('edistActStatusFilter').value = '__ACTIVE'; document.getElementById('edistIdStatusFilter').value = 'ALL'; }
-      else { document.getElementById('edistIdStatusFilter').value = mode; document.getElementById('edistActStatusFilter').value = 'ALL'; }
-      renderEDistrictDetailList();
-      document.getElementById('edistDetailSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    function drilldownEdistArea(areaName, filterMode) {
-      const isBlockMode = document.getElementById('filterDistrict').value !== 'ALL';
-      document.getElementById('edistSearchInput').value = areaName;
-      if (filterMode === 'CREATED') document.getElementById('edistIdStatusFilter').value = '__CREATED';
-      else if (filterMode === 'PENDING') document.getElementById('edistIdStatusFilter').value = '__PENDING';
-      else if (filterMode === 'ACTIVE') document.getElementById('edistActStatusFilter').value = '__ACTIVE';
-      else if (filterMode === 'DORMANT') document.getElementById('edistIdStatusFilter').value = '__DORMANT';
-      else { document.getElementById('edistIdStatusFilter').value = 'ALL'; document.getElementById('edistActStatusFilter').value = 'ALL'; }
-      renderEDistrictDetailList();
-      document.getElementById('edistDetailSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    function isEdistIdCreated(r) { const s = String(r.idStatus || '').toUpperCase(); if (['NOT', 'PENDING', 'REJECT', 'NO'].some(k => s === k || s.includes(k))) return false; return ['CREAT', 'YES', 'DONE', 'ACTIVE', 'APPROV', 'MAP'].some(k => s.includes(k)) || (r.eDistrictId && r.eDistrictId.length > 0 && r.eDistrictId !== '-'); }
+    function isEdistActive(r) { const s = String(r.activeStatus || '').toUpperCase(); if (['INACTIVE', 'NOT', 'NO'].some(k => s === k || s.includes(k))) return false; return s.includes('ACTIVE') || s === 'YES' || r.txn > 0; }
+    function isAdskActiveButEdistInactive(r) { if (isEdistActive(r)) return false; const m = rawData.find(x => (r.cscId && x.cscId.toLowerCase() === r.cscId.toLowerCase()) || (r.gpCode && x.gpCode.toLowerCase() === r.gpCode.toLowerCase())); return !!(m && m.isCumActive); }
+    function resetEdistFilters() { document.getElementById('edistIdStatusFilter').value = 'ALL'; document.getElementById('edistActStatusFilter').value = 'ALL'; document.getElementById('edistSearchInput').value = ''; renderEDistrictDetailList(); }
+    function setEdistQuickFilter(mode) { if (mode === 'CREATED') { document.getElementById('edistIdStatusFilter').value = '__CREATED'; document.getElementById('edistActStatusFilter').value = 'ALL'; } else if (mode === 'ACTIVE') { document.getElementById('edistActStatusFilter').value = '__ACTIVE'; document.getElementById('edistIdStatusFilter').value = 'ALL'; } else { document.getElementById('edistIdStatusFilter').value = mode; document.getElementById('edistActStatusFilter').value = 'ALL'; } renderEDistrictDetailList(); document.getElementById('edistDetailSection').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    function drilldownEdistArea(areaName, mode) { document.getElementById('edistSearchInput').value = areaName; document.getElementById('edistIdStatusFilter').value = mode ? '__' + mode : 'ALL'; document.getElementById('edistActStatusFilter').value = 'ALL'; renderEDistrictDetailList(); document.getElementById('edistDetailSection').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 
     function renderEDistrictTab() {
       const total = eDistrictFiltered.length;
       let idCreated = 0, activeCnt = 0, totalTxn = 0, totalAmt = 0, dormantCnt = 0, pendingCnt = 0, crossMismatchCnt = 0, dupCnt = 0, notInMasterCnt = 0;
       const idStatusCounts = {}, actStatusCounts = {};
-
       eDistrictFiltered.forEach(r => {
-        const cr = isEdistIdCreated(r);
-        if (cr) idCreated++; else pendingCnt++;
-        if (isEdistActive(r)) activeCnt++;
-        if (cr && r.txn === 0) dormantCnt++;
-        if (isAdskActiveButEdistInactive(r)) crossMismatchCnt++;
-        if (r.isDuplicate) dupCnt++;
-        if (!r.inMaster) notInMasterCnt++;
+        const cr = isEdistIdCreated(r); if (cr) idCreated++; else pendingCnt++;
+        if (isEdistActive(r)) activeCnt++; if (cr && r.txn === 0) dormantCnt++;
+        if (isAdskActiveButEdistInactive(r)) crossMismatchCnt++; if (r.isDuplicate) dupCnt++; if (!r.inMaster) notInMasterCnt++;
         totalTxn += r.txn; totalAmt += r.amt;
         idStatusCounts[r.idStatus || 'PENDING'] = (idStatusCounts[r.idStatus || 'PENDING'] || 0) + 1;
         actStatusCounts[r.activeStatus || 'INACTIVE'] = (actStatusCounts[r.activeStatus || 'INACTIVE'] || 0) + 1;
       });
-
       document.getElementById('edistKpiTotal').textContent = total.toLocaleString('en-IN');
       document.getElementById('edistKpiIdCreated').textContent = idCreated.toLocaleString('en-IN');
       document.getElementById('edistKpiIdCreatedPct').textContent = total ? `${((idCreated / total) * 100).toFixed(1)}% Created` : '0%';
@@ -1833,7 +1435,6 @@
       document.getElementById('edistKpiAmt').textContent = '₹' + Math.round(totalAmt).toLocaleString('en-IN');
       document.getElementById('edistKpiAmtCr').textContent = `₹${(totalAmt / 10000000).toFixed(2)} Cr`;
 
-      // Exception & Reconciliation Pills
       const pills = [
         { label: 'ID Created, 0 Txn (Dormant)', count: dormantCnt, val: '__DORMANT', cls: 'bg-amber-100 text-amber-950 border-amber-300' },
         { label: 'ID Pending / Missing', count: pendingCnt, val: '__PENDING', cls: 'bg-rose-100 text-rose-900 border-rose-300' },
@@ -1843,275 +1444,183 @@
       ];
       document.getElementById('edistExceptionPills').innerHTML = pills.map(p => `<button onclick="setEdistQuickFilter('${p.val}')" class="border px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-2 hover:opacity-85 transition ${p.cls}"><span>${p.label}</span><span class="bg-white/85 px-1.5 rounded font-extrabold">${p.count.toLocaleString('en-IN')}</span></button>`).join('');
 
-      const idSel = document.getElementById('edistIdStatusFilter');
-      const prevIdVal = idSel.value;
+      const idSel = document.getElementById('edistIdStatusFilter'), prevId = idSel.value;
       const uniqueIdSt = Object.keys(idStatusCounts).sort((a, b) => idStatusCounts[b] - idStatusCounts[a]);
       idSel.innerHTML = `<option value="ALL">All ID Creation Status (${total})</option><option value="__CREATED">Group: ID Created (${idCreated})</option><option value="__PENDING">Group: ID Pending (${pendingCnt})</option><option value="__DORMANT">Exception: ID Created, 0 Txn (${dormantCnt})</option><option value="__DUP">Reconcile: Duplicates (${dupCnt})</option><option value="__NOT_IN_MASTER">Reconcile: Not in Master (${notInMasterCnt})</option>` + uniqueIdSt.map(st => `<option value="${st}">${st} (${idStatusCounts[st]})</option>`).join('');
-      if ([...idSel.options].some(o => o.value === prevIdVal)) idSel.value = prevIdVal;
+      if ([...idSel.options].some(o => o.value === prevId)) idSel.value = prevId;
 
-      const actSel = document.getElementById('edistActStatusFilter');
-      const prevActVal = actSel.value;
+      const actSel = document.getElementById('edistActStatusFilter'), prevAct = actSel.value;
       const uniqueActSt = Object.keys(actStatusCounts).sort((a, b) => actStatusCounts[b] - actStatusCounts[a]);
       actSel.innerHTML = `<option value="ALL">All Active/Inactive (${total})</option><option value="__ACTIVE">Group: Active (${activeCnt})</option><option value="__CROSS_MISMATCH">Alert: Active ADSK / Inactive E-Dist (${crossMismatchCnt})</option>` + uniqueActSt.map(st => `<option value="${st}">${st} (${actStatusCounts[st]})</option>`).join('');
-      if ([...actSel.options].some(o => o.value === prevActVal)) actSel.value = prevActVal;
+      if ([...actSel.options].some(o => o.value === prevAct)) actSel.value = prevAct;
 
-      const selectedDist = document.getElementById('filterDistrict').value;
-      const isBlockMode = selectedDist !== 'ALL';
-      document.getElementById('edistSummaryTitle').textContent = isBlockMode ? `Block-Wise E-District MIS Summary Sheet — ${selectedDist}` : `District-Wise E-District MIS Summary Sheet — State`;
+      const isBlockMode = document.getElementById('filterDistrict').value !== 'ALL';
+      document.getElementById('edistSummaryTitle').textContent = isBlockMode ? `Block-Wise E-District MIS Summary Sheet — ${document.getElementById('filterDistrict').value}` : `District-Wise E-District MIS Summary Sheet — State`;
       document.getElementById('edistAreaColHeader').textContent = isBlockMode ? 'Block Name' : 'District Name';
       document.getElementById('edistTopChartTitle').textContent = isBlockMode ? `Top Blocks by FY 2026-27 Transactions` : `Top Districts by FY 2026-27 Transactions`;
 
       const areaMap = {};
       eDistrictFiltered.forEach(r => {
-        const key = isBlockMode ? r.block : r.district;
-        if (!key) return;
-        if (!areaMap[key]) areaMap[key] = { name: key, total: 0, idCreated: 0, active: 0, dormant: 0, txn: 0, amt: 0 };
-        const a = areaMap[key];
-        a.total++;
-        const cr = isEdistIdCreated(r);
-        if (cr) a.idCreated++;
-        if (isEdistActive(r)) a.active++;
-        if (cr && r.txn === 0) a.dormant++;
+        const k = isBlockMode ? r.block : r.district; if (!k) return;
+        if (!areaMap[k]) areaMap[k] = { name: k, total: 0, idCreated: 0, active: 0, dormant: 0, txn: 0, amt: 0 };
+        const a = areaMap[k], cr = isEdistIdCreated(r);
+        a.total++; if (cr) a.idCreated++; if (isEdistActive(r)) a.active++; if (cr && r.txn === 0) a.dormant++;
         a.txn += r.txn; a.amt += r.amt;
       });
+      edistSummaryCache = Object.values(areaMap).sort((a, b) => b.txn - a.txn || a.name.localeCompare(b.name));
 
-      const areaList = Object.values(areaMap).sort((a, b) => b.txn - a.txn || a.name.localeCompare(b.name));
-      edistSummaryCache = areaList;
-
-      const idPendingTot = Math.max(0, total - idCreated);
-      const inactiveTot = Math.max(0, total - activeCnt);
-
-      const totRow = areaList.length ? `<tr class="bg-slate-200 font-extrabold text-slate-950"><td class="p-2.5">TOTAL</td><td class="p-2.5">${areaList.length}</td><td class="p-2.5 text-right">${total.toLocaleString('en-IN')}</td><td class="p-2.5 text-right text-cyan-900">${idCreated.toLocaleString('en-IN')}</td><td class="p-2.5 text-right text-rose-800">${idPendingTot.toLocaleString('en-IN')}</td><td class="p-2.5">${total ? ((idCreated / total) * 100).toFixed(1) : '0.0'}%</td><td class="p-2.5 text-right text-emerald-900">${activeCnt.toLocaleString('en-IN')}</td><td class="p-2.5 text-right text-amber-900">${inactiveTot.toLocaleString('en-IN')}</td><td class="p-2.5 text-right">${dormantCnt.toLocaleString('en-IN')}</td><td class="p-2.5 text-right">${activeCnt ? Math.round(totalTxn / activeCnt).toLocaleString('en-IN') : 0}</td><td class="p-2.5 text-right">${totalTxn.toLocaleString('en-IN')}</td><td class="p-2.5 text-right">₹${Math.round(totalAmt).toLocaleString('en-IN')}</td></tr>` : '';
-
-      document.getElementById('edistSummaryBody').innerHTML = totRow + areaList.map((a, idx) => {
-        const idPend = Math.max(0, a.total - a.idCreated);
-        const inact = Math.max(0, a.total - a.active);
-        const idPct = a.total ? (a.idCreated / a.total) * 100 : 0;
-        const avgAct = a.active ? Math.round(a.txn / a.active) : 0;
-        const safeName = a.name.replace(/'/g, "\\'");
-        return `<tr class="hover:bg-indigo-50/40">
-          <td class="p-2.5 font-extrabold text-indigo-900">#${idx + 1}</td>
-          <td class="p-2.5 font-bold text-slate-900"><button onclick="drilldownEdistArea('${safeName}', 'ALL')" class="hover:underline text-left">${a.name}</button></td>
-          <td class="p-2.5 text-right font-semibold">${a.total.toLocaleString('en-IN')}</td>
-          <td class="p-2.5 text-right"><button onclick="drilldownEdistArea('${safeName}', 'CREATED')" class="font-bold text-cyan-800 hover:underline">${a.idCreated.toLocaleString('en-IN')}</button></td>
-          <td class="p-2.5 text-right"><button onclick="drilldownEdistArea('${safeName}', 'PENDING')" class="font-semibold text-rose-700 hover:underline">${idPend.toLocaleString('en-IN')}</button></td>
-          <td class="p-2.5 w-28"><div class="flex items-center gap-1.5"><div class="flex-1 bg-slate-200 rounded-full h-2 overflow-hidden"><div class="bg-cyan-600 h-2" style="width:${idPct.toFixed(0)}%"></div></div><span class="text-[10px] font-bold">${idPct.toFixed(0)}%</span></div></td>
-          <td class="p-2.5 text-right"><button onclick="drilldownEdistArea('${safeName}', 'ACTIVE')" class="font-bold text-emerald-700 hover:underline">${a.active.toLocaleString('en-IN')}</button></td>
-          <td class="p-2.5 text-right font-semibold text-amber-700">${inact.toLocaleString('en-IN')}</td>
-          <td class="p-2.5 text-right"><button onclick="drilldownEdistArea('${safeName}', 'DORMANT')" class="font-semibold text-slate-700 hover:underline">${a.dormant.toLocaleString('en-IN')}</button></td>
-          <td class="p-2.5 text-right font-semibold text-slate-700">${avgAct.toLocaleString('en-IN')}</td>
-          <td class="p-2.5 text-right font-extrabold text-indigo-800">${a.txn.toLocaleString('en-IN')}</td>
-          <td class="p-2.5 text-right font-semibold">₹${Math.round(a.amt).toLocaleString('en-IN')}</td>
-        </tr>`;
+      const totRow = edistSummaryCache.length ? `<tr class="bg-slate-200 font-extrabold text-slate-950"><td class="p-2.5">TOTAL</td><td class="p-2.5">${edistSummaryCache.length} Areas</td><td class="p-2.5 text-right">${total.toLocaleString('en-IN')}</td><td class="p-2.5 text-right text-cyan-950">${idCreated.toLocaleString('en-IN')}</td><td class="p-2.5 text-right text-rose-800">${pendingCnt.toLocaleString('en-IN')}</td><td class="p-2.5">${total ? ((idCreated / total) * 100).toFixed(1) : 0}%</td><td class="p-2.5 text-right text-emerald-800">${activeCnt.toLocaleString('en-IN')}</td><td class="p-2.5 text-right text-slate-700">${(total - activeCnt).toLocaleString('en-IN')}</td><td class="p-2.5 text-right text-amber-900">${dormantCnt.toLocaleString('en-IN')}</td><td class="p-2.5 text-right">${activeCnt ? Math.round(totalTxn / activeCnt).toLocaleString('en-IN') : 0}</td><td class="p-2.5 text-right text-indigo-950">${totalTxn.toLocaleString('en-IN')}</td><td class="p-2.5 text-right text-emerald-900">₹${Math.round(totalAmt).toLocaleString('en-IN')}</td></tr>` : '';
+      document.getElementById('edistSummaryBody').innerHTML = totRow + edistSummaryCache.map((a, i) => {
+        const pct = a.total ? Math.round((a.idCreated / a.total) * 100) : 0;
+        const avg = a.active ? Math.round(a.txn / a.active) : 0;
+        const esc = a.name.replace(/'/g, "\\'");
+        return `<tr class="hover:bg-cyan-50/40"><td class="p-2.5 font-bold text-slate-500">#${i + 1}</td><td class="p-2.5 font-bold text-indigo-950"><button onclick="drilldownEdistArea('${esc}', '')" class="hover:underline text-left">${a.name}</button></td><td class="p-2.5 text-right font-bold">${a.total}</td><td class="p-2.5 text-right"><button onclick="drilldownEdistArea('${esc}', 'CREATED')" class="font-bold text-cyan-800 hover:underline">${a.idCreated}</button></td><td class="p-2.5 text-right"><button onclick="drilldownEdistArea('${esc}', 'PENDING')" class="font-bold text-rose-700 hover:underline">${a.total - a.idCreated}</button></td><td class="p-2.5 w-28"><div class="flex items-center gap-1.5"><div class="flex-1 bg-slate-200 rounded-full h-2 overflow-hidden"><div class="bg-cyan-600 h-2" style="width:${pct}%"></div></div><span class="text-[10px] font-bold">${pct}%</span></div></td><td class="p-2.5 text-right"><button onclick="drilldownEdistArea('${esc}', 'ACTIVE')" class="font-bold text-emerald-700 hover:underline">${a.active}</button></td><td class="p-2.5 text-right text-slate-600">${a.total - a.active}</td><td class="p-2.5 text-right"><button onclick="drilldownEdistArea('${esc}', 'DORMANT')" class="font-bold text-amber-800 hover:underline">${a.dormant}</button></td><td class="p-2.5 text-right font-semibold text-slate-700">${avg.toLocaleString('en-IN')}</td><td class="p-2.5 text-right font-extrabold text-indigo-900">${a.txn.toLocaleString('en-IN')}</td><td class="p-2.5 text-right font-bold text-emerald-800">₹${Math.round(a.amt).toLocaleString('en-IN')}</td></tr>`;
       }).join('');
 
-      renderEDistrictCharts(idCreated, idPendingTot, activeCnt, inactiveTot, areaList);
+      renderEDistrictCharts_(idStatusCounts, activeCnt, total - activeCnt, edistSummaryCache.slice(0, 10));
       renderEDistrictDetailList();
     }
 
-    function renderEDistrictCharts(idCreated, idPending, activeCnt, inactiveCnt, areaList) {
+    function renderEDistrictCharts_(idStatusCounts, activeCnt, inactiveCnt, topAreas) {
       if (typeof Chart === 'undefined') return;
-      const mkDoughnut = (id, inst, labels, data, colors) => {
-        const c = document.getElementById(id); if (!c) return inst; if (inst) inst.destroy();
-        return new Chart(c.getContext('2d'), { type: 'doughnut', data: { labels, datasets: [{ data, backgroundColor: colors }] }, options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { position: 'bottom' } } } });
-      };
-      edistIdChartInst = mkDoughnut('edistIdChart', edistIdChartInst, ['ID Created', 'Pending'], [idCreated, idPending], ['#0891b2', '#f43f5e']);
-      edistActChartInst = mkDoughnut('edistActChart', edistActChartInst, ['Active', 'Inactive'], [activeCnt, inactiveCnt], ['#059669', '#f59e0b']);
-
-      const c3 = document.getElementById('edistTopBarChart');
-      if (c3) {
-        if (edistTopBarChartInst) edistTopBarChartInst.destroy();
-        const topAreas = areaList.slice(0, 8);
-        edistTopBarChartInst = new Chart(c3.getContext('2d'), {
-          type: 'bar',
-          data: { labels: topAreas.map(a => a.name.length > 14 ? a.name.slice(0, 14) + '..' : a.name), datasets: [{ label: 'Txn FY 2026-27', data: topAreas.map(a => a.txn), backgroundColor: '#4338ca', borderRadius: 4 }] },
-          options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
-        });
-      }
+      const c1 = document.getElementById('edistIdChart'), c2 = document.getElementById('edistActChart'), c3 = document.getElementById('edistTopBarChart');
+      if (edistIdChartInst) edistIdChartInst.destroy();
+      if (edistActChartInst) edistActChartInst.destroy();
+      if (edistTopBarChartInst) edistTopBarChartInst.destroy();
+      const idLabels = Object.keys(idStatusCounts), idVals = idLabels.map(k => idStatusCounts[k]);
+      if (c1) edistIdChartInst = new Chart(c1.getContext('2d'), { type: 'doughnut', data: { labels: idLabels, datasets: [{ data: idVals, backgroundColor: ['#0891b2', '#f59e0b', '#e11d48', '#6366f1', '#64748b'] }] }, options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } } } });
+      if (c2) edistActChartInst = new Chart(c2.getContext('2d'), { type: 'doughnut', data: { labels: ['Active', 'Inactive'], datasets: [{ data: [activeCnt, inactiveCnt], backgroundColor: ['#059669', '#cbd5e1'] }] }, options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } } } });
+      if (c3) edistTopBarChartInst = new Chart(c3.getContext('2d'), { type: 'bar', data: { labels: topAreas.map(a => a.name), datasets: [{ label: 'Transactions FY 26-27', data: topAreas.map(a => a.txn), backgroundColor: '#1e3a8a', borderRadius: 4 }] }, options: { responsive: true, maintainAspectRatio: false, animation: false, indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true } } } });
     }
 
     function renderEDistrictDetailList() {
-      const q = document.getElementById('edistSearchInput').value.trim().toLowerCase();
-      const idF = document.getElementById('edistIdStatusFilter').value;
-      const actF = document.getElementById('edistActStatusFilter').value;
-
+      const q = document.getElementById('edistSearchInput').value.trim().toLowerCase(), idF = document.getElementById('edistIdStatusFilter').value, actF = document.getElementById('edistActStatusFilter').value;
+      eDistrictFiltered.forEach(r => { r._crossMismatch = isAdskActiveButEdistInactive(r); });
       const list = eDistrictFiltered.filter(r => {
         if (idF === '__CREATED' && !isEdistIdCreated(r)) return false;
         if (idF === '__PENDING' && isEdistIdCreated(r)) return false;
-        if (idF === '__DORMANT' && !isDormantEdistId(r)) return false;
+        if (idF === '__DORMANT' && !(isEdistIdCreated(r) && r.txn === 0)) return false;
         if (idF === '__DUP' && !r.isDuplicate) return false;
         if (idF === '__NOT_IN_MASTER' && r.inMaster) return false;
         if (idF !== 'ALL' && !idF.startsWith('__') && r.idStatus !== idF) return false;
-
         if (actF === '__ACTIVE' && !isEdistActive(r)) return false;
-        if (actF === '__CROSS_MISMATCH' && !isAdskActiveButEdistInactive(r)) return false;
+        if (actF === '__CROSS_MISMATCH' && !r._crossMismatch) return false;
         if (actF !== 'ALL' && !actF.startsWith('__') && r.activeStatus !== actF) return false;
-
-        if (q && !`${r.district} ${r.block} ${r.gp} ${r.gpCode} ${r.cscId} ${r.vleName} ${r.eDistrictId}`.toLowerCase().includes(q)) return false;
-        return true;
+        return !q || `${r.district} ${r.block} ${r.gp} ${r.gpCode} ${r.cscId} ${r.vleName} ${r.eDistrictId} ${r.idStatus} ${r.activeStatus}`.toLowerCase().includes(q);
       });
-
       document.getElementById('edistDetailCount').textContent = `Showing ${list.length.toLocaleString('en-IN')} records`;
       document.getElementById('edistDetailBody').innerHTML = list.slice(0, 300).map((r, idx) => {
-        const idOk = isEdistIdCreated(r);
-        const actOk = isEdistActive(r);
+        const cr = isEdistIdCreated(r), isAct = isEdistActive(r);
         const flags = [
-          r.isDuplicate ? '<span class="bg-orange-100 text-orange-900 px-1.5 py-0.5 rounded text-[9px] font-bold">DUP</span>' : '',
-          !r.inMaster ? '<span class="bg-slate-200 text-slate-800 px-1.5 py-0.5 rounded text-[9px] font-bold">NO MASTER</span>' : '',
-          isDormantEdistId(r) ? '<span class="bg-amber-100 text-amber-900 px-1.5 py-0.5 rounded text-[9px] font-bold">0 TXN</span>' : ''
+          `<span class="inline-block border px-1.5 py-0.5 rounded text-[10px] font-bold ${isAct ? 'bg-emerald-100 text-emerald-800 border-emerald-200' : 'bg-slate-100 text-slate-700 border-slate-200'}">${r.activeStatus || (isAct ? 'ACTIVE' : 'INACTIVE')}</span>`,
+          cr && r.txn === 0 ? `<span class="inline-block bg-amber-100 text-amber-900 border border-amber-200 px-1.5 py-0.5 rounded text-[10px] font-bold">0-Txn</span>` : '',
+          r._crossMismatch ? `<span class="inline-block bg-purple-100 text-purple-900 border border-purple-200 px-1.5 py-0.5 rounded text-[10px] font-bold">ADSK Active</span>` : '',
+          r.isDuplicate ? `<span class="inline-block bg-orange-100 text-orange-900 border border-orange-200 px-1.5 py-0.5 rounded text-[10px] font-bold">Dup</span>` : '',
+          !r.inMaster ? `<span class="inline-block bg-slate-200 text-slate-800 border border-slate-300 px-1.5 py-0.5 rounded text-[10px] font-bold">Unmapped</span>` : ''
         ].filter(Boolean).join(' ');
-        return `<tr class="hover:bg-slate-50">
-          <td class="p-2.5 text-slate-500">${idx + 1}</td>
-          <td class="p-2.5"><div class="font-bold">${r.district}</div><div class="text-slate-500 text-[11px]">${r.block}</div></td>
-          <td class="p-2.5 font-semibold text-indigo-950">${r.gp} (${r.gpCode})</td>
-          <td class="p-2.5"><div class="font-mono text-slate-700">${r.cscId}</div><div class="font-semibold">${r.vleName}</div></td>
-          <td class="p-2.5 font-mono font-bold text-cyan-900">${r.eDistrictId || '-'}</td>
-          <td class="p-2.5"><span class="inline-block border px-2 py-0.5 rounded text-[10px] font-bold ${idOk ? 'bg-cyan-100 text-cyan-900 border-cyan-200' : 'bg-rose-100 text-rose-800 border-rose-200'}">${r.idStatus}</span></td>
-          <td class="p-2.5 text-right font-extrabold text-indigo-800">${r.txn.toLocaleString('en-IN')}</td>
-          <td class="p-2.5 text-right font-semibold">₹${Math.round(r.amt).toLocaleString('en-IN')}</td>
-          <td class="p-2.5"><span class="inline-block border px-2 py-0.5 rounded text-[10px] font-bold ${actOk ? 'bg-emerald-100 text-emerald-800 border-emerald-200' : 'bg-amber-100 text-amber-900 border-amber-200'}">${r.activeStatus}</span> ${flags}</td>
-        </tr>`;
+        return `<tr class="hover:bg-slate-50"><td class="p-2.5 text-slate-500">${idx + 1}</td><td class="p-2.5"><div class="font-bold">${r.district}</div><div class="text-slate-500">${r.block}</div></td><td class="p-2.5 font-semibold text-indigo-950">${r.gp} <span class="text-slate-400">(${r.gpCode})</span></td><td class="p-2.5"><button onclick="openVleScorecard('${r.gpCode.replace(/'/g, "\\'")}', '${r.cscId.replace(/'/g, "\\'")}')" class="font-bold text-indigo-900 hover:underline text-left">${r.vleName}</button><div class="text-[11px] font-mono text-slate-500">${r.cscId}</div></td><td class="p-2.5 font-mono font-bold text-cyan-900">${r.eDistrictId || '-'}</td><td class="p-2.5"><span class="inline-block border px-2 py-0.5 rounded text-[10px] font-bold ${cr ? 'bg-cyan-100 text-cyan-900 border-cyan-200' : 'bg-rose-100 text-rose-800 border-rose-200'}">${r.idStatus}</span></td><td class="p-2.5 text-right font-extrabold text-indigo-950">${r.txn.toLocaleString('en-IN')}</td><td class="p-2.5 text-right font-bold text-emerald-800">₹${Math.round(r.amt).toLocaleString('en-IN')}</td><td class="p-2.5 space-x-1 whitespace-nowrap">${flags}</td></tr>`;
       }).join('');
     }
 
-    function copyTextToClipboard_(msg, label) {
-      navigator.clipboard?.writeText(msg).then(() => alert(`${label} copied to clipboard!`)).catch(() => prompt(`Copy ${label}:`, msg));
-    }
-
     function copyEdistWhatsAppSummary() {
-      const dist = document.getElementById('filterDistrict').value;
-      const block = document.getElementById('filterBlock').value;
-      const scope = dist === 'ALL' ? 'Chhattisgarh State' : (block === 'ALL' ? dist : `${block}, ${dist}`);
-      const total = eDistrictFiltered.length;
-      const created = eDistrictFiltered.filter(isEdistIdCreated).length;
-      const active = eDistrictFiltered.filter(isEdistActive).length;
-      const txn = eDistrictFiltered.reduce((s, r) => s + r.txn, 0);
-      const amt = eDistrictFiltered.reduce((s, r) => s + r.amt, 0);
-      const msg = `*E-District MIS Review — ${scope}*\n• Total ADSK: ${total}\n• ID Created: ${created} (${total ? ((created/total)*100).toFixed(1) : 0}%)\n• Active in E-District: ${active} (${total ? ((active/total)*100).toFixed(1) : 0}%)\n• Txn FY 2026-27: ${txn.toLocaleString('en-IN')}\n• Amount FY 2026-27: ₹${Math.round(amt).toLocaleString('en-IN')}`;
-      copyTextToClipboard_(msg, 'WhatsApp Review Summary');
+      const total = eDistrictFiltered.length, cr = eDistrictFiltered.filter(isEdistIdCreated).length, act = eDistrictFiltered.filter(isEdistActive).length, dorm = eDistrictFiltered.filter(r => isEdistIdCreated(r) && r.txn === 0).length, txn = eDistrictFiltered.reduce((s, r) => s + r.txn, 0), amt = eDistrictFiltered.reduce((s, r) => s + r.amt, 0);
+      const dist = document.getElementById('filterDistrict').value, block = document.getElementById('filterBlock').value;
+      const msg = `*E-District MIS Review (FY 2026-27)*\nScope: ${dist}${block !== 'ALL' ? ' / ' + block : ''}\n• Total ADSK: ${total}\n• ID Created: ${cr} (${total ? ((cr / total) * 100).toFixed(1) : 0}%)\n• Active: ${act}\n• Dormant (ID Created, 0 Txn): ${dorm}\n• Total Txn: ${txn.toLocaleString('en-IN')}\n• Total Amount: ₹${(amt / 10000000).toFixed(2)} Cr`;
+      navigator.clipboard?.writeText(msg); alert("WhatsApp Summary copy ho gaya hai!");
     }
 
     function copyEdistDormantFollowup() {
-      const dormant = eDistrictFiltered.filter(isDormantEdistId).length;
-      const pending = eDistrictFiltered.filter(r => !isEdistIdCreated(r)).length;
-      const msg = `Namaste VLE/DM Sir, E-District MIS review mein ${pending} ID Pending aur ${dormant} ID Created (0 Txn) cases hain. Kripya FY 2026-27 ki sewayein turant shuru karein.`;
-      copyTextToClipboard_(msg, 'Follow-up Message');
+      const dorms = eDistrictFiltered.filter(r => isEdistIdCreated(r) && r.txn === 0).slice(0, 25);
+      if (!dorms.length) { alert("Koi Dormant (ID Created, 0 Txn) record nahi mila."); return; }
+      const lines = dorms.map((r, i) => `${i + 1}. ${r.gp} (${r.block}) — ${r.vleName} [${r.cscId}] | E-Dist ID: ${r.eDistrictId || 'N/A'}`);
+      navigator.clipboard?.writeText("*E-District Dormant ID Follow-up (0 Txn)*\n" + lines.join('\n')); alert("Dormant Follow-up list copy ho gayi hai!");
     }
 
     function exportEDistrictExcel() {
-      if (!eDistrictFiltered.length) { alert("Export ke liye E-DISTRICT MIS me koi data nahi hai."); return; }
+      if (!eDistrictFiltered.length) { alert("Export ke liye E-District data nahi hai."); return; }
       const wb = XLSX.utils.book_new();
-      const wsSum = XLSX.utils.json_to_sheet(edistSummaryCache.map((a, i) => ({
-        Rank: i + 1, Area: a.name, Total: a.total, ID_Created: a.idCreated, ID_Pending: Math.max(0, a.total - a.idCreated),
-        ID_Created_Pct: a.total ? Number(((a.idCreated / a.total) * 100).toFixed(1)) : 0,
-        Active: a.active, Inactive: Math.max(0, a.total - a.active), Dormant_0_Txn: a.dormant,
-        Avg_Txn_Per_Active: a.active ? Math.round(a.txn / a.active) : 0, Txn_FY_26_27: a.txn, Amount_FY_26_27: Math.round(a.amt)
-      })));
-      applyExcelCurrencyFormat(wsSum, [11], 1);
-      XLSX.utils.book_append_sheet(wb, wsSum, 'Summary_Sheet');
-
-      const wsDet = XLSX.utils.json_to_sheet(eDistrictFiltered.map((r, i) => ({
-        S_No: i + 1, District: r.district, Block: r.block, GP: r.gp, GP_Code: r.gpCode, CSC_ID: r.cscId, VLE: r.vleName,
-        E_District_ID: r.eDistrictId, ID_Creation_Status: r.idStatus, Txn_FY_26_27: r.txn, Amount_FY_26_27: Math.round(r.amt),
-        Active_Inactive: r.activeStatus, Duplicate: r.isDuplicate ? 'YES' : 'NO', In_Master_ADSK: r.inMaster ? 'YES' : 'NO'
-      })));
-      applyExcelCurrencyFormat(wsDet, [10], 1);
-      XLSX.utils.book_append_sheet(wb, wsDet, 'Detailed_Records');
-      XLSX.writeFile(wb, `E_District_MIS_Report_${new Date().toISOString().slice(0, 10)}.xlsx`);
+      const wsSum = XLSX.utils.json_to_sheet(edistSummaryCache.map((a, i) => ({ Rank: i + 1, Area: a.name, Total: a.total, ID_Created: a.idCreated, ID_Pending: a.total - a.idCreated, Active: a.active, Inactive: a.total - a.active, Dormant_0_Txn: a.dormant, Txn_FY_26_27: a.txn, Amount_FY_26_27: Math.round(a.amt) })));
+      applyExcelCurrencyFormat(wsSum, [9], 1); XLSX.utils.book_append_sheet(wb, wsSum, 'Summary');
+      const wsDet = XLSX.utils.json_to_sheet(eDistrictFiltered.map((r, i) => ({ S_No: i + 1, District: r.district, Block: r.block, GP: r.gp, GP_Code: r.gpCode, CSC_ID: r.cscId, VLE: r.vleName, E_District_ID: r.eDistrictId, ID_Status: r.idStatus, Txn_FY_26_27: r.txn, Amount_FY_26_27: Math.round(r.amt), Active_Status: r.activeStatus, Duplicate: r.isDuplicate ? 'YES' : 'NO', In_Master: r.inMaster ? 'YES' : 'NO' })));
+      applyExcelCurrencyFormat(wsDet, [10], 1); XLSX.utils.book_append_sheet(wb, wsDet, 'Detailed_MIS');
+      const wsDorm = XLSX.utils.json_to_sheet(eDistrictFiltered.filter(r => isEdistIdCreated(r) && r.txn === 0).map((r, i) => ({ S_No: i + 1, District: r.district, Block: r.block, GP: r.gp, CSC_ID: r.cscId, VLE: r.vleName, E_District_ID: r.eDistrictId })));
+      XLSX.utils.book_append_sheet(wb, wsDorm, 'Dormant_0_Txn');
+      XLSX.writeFile(wb, `EDistrict_MIS_Report_${new Date().toISOString().slice(0, 10)}.xlsx`);
     }
 
-    // Notice & Pawati
-    function openNoticeByIdx(idx) { if (sarpanchCurrentList[idx]) openNotice(sarpanchCurrentList[idx]); }
-    function openPawatiByIdx(idx) { if (sarpanchCurrentList[idx]) openPawatiModal(sarpanchCurrentList[idx]); }
-    function formatDateDDMMYYYY(d) { return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`; }
-    function refreshNoticeDates() {
-      const baseDate = document.getElementById('customNoticeDate').value ? new Date(document.getElementById('customNoticeDate').value) : new Date();
-      const deadlineDate = new Date(baseDate); deadlineDate.setDate(baseDate.getDate() + 30);
-      document.getElementById('docNoticeDate').textContent = formatDateDDMMYYYY(baseDate);
-      document.getElementById('docDeadlineDate').textContent = formatDateDDMMYYYY(deadlineDate);
-    }
-    function openNotice(r) {
-      activeRecord = r;
-      document.getElementById('customNoticeDate').value = new Date().toISOString().slice(0, 10);
-      ['docGpHeader','docGpAddress','docGpBody','docSignGp','docCopySachivGp'].forEach(id => document.getElementById(id).textContent = r.gp || '....');
-      ['docBlockHeader','docBlockAddress','docSignBlock','docCopyJanpad'].forEach(id => document.getElementById(id).textContent = r.block || '....');
-      ['docDistrictHeader','docSignDistrict','docCopyDistrict'].forEach(id => document.getElementById(id).textContent = r.district || '....');
-      document.getElementById('docLetterNo').textContent = `ADSK/${r.gpCode || '....'}/ग्रा.पं./2026`;
-      document.getElementById('docVleName').textContent = r.vleName || '....';
-      document.getElementById('docCscId').textContent = r.cscId || '....';
-      document.getElementById('docReceiptVle').textContent = r.vleName || '....';
+    function formatHindiDate(dt) { const d = String(dt.getDate()).padStart(2, '0'), m = String(dt.getMonth() + 1).padStart(2, '0'); return `${d}/${m}/${dt.getFullYear()}`; }
+    function openNoticeByIdx(i) { openNotice(sarpanchCurrentList[i]); }
+    function openNotice(rec) {
+      activeRecord = rec;
+      const today = new Date(), iso = today.toISOString().split('T')[0];
+      document.getElementById('customNoticeDate').value = iso;
+      document.getElementById('docGpHeader').textContent = rec.gp; document.getElementById('docBlockHeader').textContent = rec.block; document.getElementById('docDistrictHeader').textContent = rec.district;
+      document.getElementById('docVleName').textContent = rec.vleName; document.getElementById('docCscId').textContent = rec.cscId; document.getElementById('docGpAddress').textContent = rec.gp; document.getElementById('docBlockAddress').textContent = rec.block;
+      document.getElementById('docGpBody').textContent = rec.gp; document.getElementById('docSignGp').textContent = rec.gp; document.getElementById('docSignBlock').textContent = rec.block; document.getElementById('docSignDistrict').textContent = rec.district;
+      document.getElementById('docCopyJanpad').textContent = rec.block; document.getElementById('docCopyDistrict').textContent = rec.district; document.getElementById('docCopySachivGp').textContent = rec.gp; document.getElementById('docReceiptVle').textContent = rec.vleName;
       refreshNoticeDates();
       document.getElementById('noticeModal').classList.remove('hidden'); document.getElementById('noticeModal').classList.add('flex');
     }
-    function downloadAndLogNotice() {
-      if (activeRecord) {
-        fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'LOG_DOWNLOAD', district: activeRecord.district, block: activeRecord.block, gp: activeRecord.gp, gpCode: activeRecord.gpCode, cscId: activeRecord.cscId, vleName: activeRecord.vleName }) }).catch(() => {});
-        activeRecord.noticeDownloaded = true; activeRecord.downloadTime = new Date().toLocaleString('en-IN'); activeRecord.noticeDaysAgo = 0;
-        updateKPIs(document.getElementById('filterMonth').value); dirtyTabs.geo = true; renderSarpanchTable();
-      }
-      document.getElementById('dynamicPageStyle').innerHTML = `@page { size: A4 portrait; margin: 0; }`;
-      const wrapper = document.getElementById('dedicatedPrintWrapper'); wrapper.className = 'hidden notice-print'; wrapper.innerHTML = document.getElementById('noticeSheetContent').innerHTML;
-      setTimeout(() => { window.print(); setTimeout(() => { wrapper.innerHTML = ''; }, 500); }, 100);
-    }
+    function refreshNoticeDates() { const v = document.getElementById('customNoticeDate').value, base = v ? new Date(v + 'T00:00:00') : new Date(), dead = new Date(base.getTime() + 30 * 86400000); document.getElementById('docNoticeDate').textContent = formatHindiDate(base); document.getElementById('docDeadlineDate').textContent = formatHindiDate(dead); }
     function closeModal() { document.getElementById('noticeModal').classList.add('hidden'); document.getElementById('noticeModal').classList.remove('flex'); }
-    function openPawatiModal(r) {
-      activeRecord = r;
-      document.getElementById('upGpName').textContent = r.gp; document.getElementById('upGpCode').textContent = r.gpCode;
-      document.getElementById('upVleName').textContent = r.vleName; document.getElementById('upCscId').textContent = r.cscId;
+
+    function downloadAndLogNotice() {
+      if (!activeRecord) return;
+      const rec = activeRecord;
+      document.getElementById('dynamicPageStyle').innerHTML = `@page { size: A4 portrait; margin: 0; }`;
+      const w = document.getElementById('dedicatedPrintWrapper'); w.className = 'hidden notice-print'; w.innerHTML = document.getElementById('noticeSheetContent').outerHTML;
+      setTimeout(() => { window.print(); setTimeout(() => { w.innerHTML = ''; }, 500); }, 100);
+      rec.noticeDownloaded = true; rec.downloadTime = new Date().toLocaleString('en-IN');
+      fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'LOG_DOWNLOAD', district: rec.district, block: rec.block, gp: rec.gp, gpCode: rec.gpCode, cscId: rec.cscId, vleName: rec.vleName }) }).catch(() => {});
+      updateKPIs(document.getElementById('filterMonth').value); renderSarpanchTable();
+    }
+
+    function openPawatiByIdx(i) { openPawatiModal(sarpanchCurrentList[i]); }
+    function openPawatiModal(rec) {
+      activeRecord = rec;
+      document.getElementById('upGpName').textContent = rec.gp; document.getElementById('upGpCode').textContent = rec.gpCode; document.getElementById('upVleName').textContent = rec.vleName; document.getElementById('upCscId').textContent = rec.cscId;
       document.getElementById('pawatiFileInput').value = ''; document.getElementById('pawatiRemarks').value = '';
-      document.getElementById('uploadStatusMsg').classList.add('hidden');
+      const msg = document.getElementById('uploadStatusMsg'); msg.classList.add('hidden');
       document.getElementById('pawatiModal').classList.remove('hidden'); document.getElementById('pawatiModal').classList.add('flex');
     }
     function closePawatiModal() { document.getElementById('pawatiModal').classList.add('hidden'); document.getElementById('pawatiModal').classList.remove('flex'); }
+
     function submitPawatiUpload() {
-      const fileInput = document.getElementById('pawatiFileInput');
-      const msg = document.getElementById('uploadStatusMsg'); const btn = document.getElementById('submitPawatiBtn');
-      if (!fileInput.files || !fileInput.files[0]) { msg.textContent = "Kripya file chunein."; msg.className = "text-xs font-semibold p-2 rounded-lg bg-rose-100 text-rose-800 block"; return; }
-      const file = fileInput.files[0];
-      if (file.size > 5 * 1024 * 1024) { msg.textContent = "File 5 MB se kam honi chahiye."; msg.className = "text-xs font-semibold p-2 rounded-lg bg-rose-100 text-rose-800 block"; return; }
+      const inp = document.getElementById('pawatiFileInput'), msg = document.getElementById('uploadStatusMsg'), btn = document.getElementById('submitPawatiBtn');
+      if (!inp.files || !inp.files[0]) { msg.textContent = "Kripya Pawati ki photo ya PDF select karein."; msg.className = "text-xs font-semibold p-2 rounded-lg bg-rose-100 text-rose-700 block"; return; }
+      const file = inp.files[0];
+      if (file.size > 5 * 1024 * 1024) { msg.textContent = "File size 5 MB se kam hona chahiye."; msg.className = "text-xs font-semibold p-2 rounded-lg bg-rose-100 text-rose-700 block"; return; }
       btn.disabled = true; btn.textContent = "Uploading...";
+      msg.textContent = "Google Drive me upload ho raha hai..."; msg.className = "text-xs font-semibold p-2 rounded-lg bg-blue-100 text-blue-800 block";
       const reader = new FileReader();
-      reader.onload = async function() {
-        try {
-          const resp = await fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'UPLOAD_PAWATI', district: activeRecord.district, block: activeRecord.block, gp: activeRecord.gp, gpCode: activeRecord.gpCode, cscId: activeRecord.cscId, vleName: activeRecord.vleName, remarks: document.getElementById('pawatiRemarks').value.trim(), fileBase64: reader.result.split(',')[1], mimeType: file.type, fileExt: file.name.split('.').pop() }) });
-          const resJson = await resp.json();
-          if (resJson.status !== 'success') throw new Error(resJson.message || "Upload error");
-          activeRecord.pawatiUploaded = true; activeRecord.pawatiUrl = resJson.url || ''; activeRecord.uploadTime = new Date().toLocaleString('en-IN');
-          msg.textContent = "✓ Pawati upload ho gayi!"; msg.className = "text-xs font-semibold p-2 rounded-lg bg-emerald-100 text-emerald-800 block";
-          setTimeout(() => { closePawatiModal(); syncDashboardData(true); }, 900);
-        } catch (err) { msg.textContent = "Error: " + err.message; msg.className = "text-xs font-semibold p-2 rounded-lg bg-rose-100 text-rose-800 block"; }
-        finally { btn.disabled = false; btn.textContent = "Upload Pawati"; }
+      reader.onload = function() {
+        const base64 = String(reader.result).split(',')[1], ext = (file.name.split('.').pop() || 'jpg').toLowerCase(), rec = activeRecord;
+        fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'UPLOAD_PAWATI', district: rec.district, block: rec.block, gp: rec.gp, gpCode: rec.gpCode, cscId: rec.cscId, vleName: rec.vleName, fileExt: ext, mimeType: file.type || 'application/octet-stream', fileBase64: base64, remarks: document.getElementById('pawatiRemarks').value.trim() }) })
+          .then(() => {
+            rec.pawatiUploaded = true; rec.uploadTime = new Date().toLocaleString('en-IN'); rec.pawatiUrl = 'https://drive.google.com';
+            msg.textContent = "✓ Pawati upload ho gayi hai! Sheet 2-3 sec me update hogi."; msg.className = "text-xs font-semibold p-2 rounded-lg bg-emerald-100 text-emerald-800 block";
+            updateKPIs(document.getElementById('filterMonth').value); renderSarpanchTable();
+            setTimeout(() => { closePawatiModal(); syncDashboardData(true); }, 1800);
+          })
+          .catch(() => { msg.textContent = "Upload error aaya."; msg.className = "text-xs font-semibold p-2 rounded-lg bg-rose-100 text-rose-700 block"; })
+          .finally(() => { btn.disabled = false; btn.textContent = "Upload Pawati"; });
       };
       reader.readAsDataURL(file);
     }
 
-    function switchTab(tab) {
-      activeTab = tab;
-      ['overview', 'geo', 'sarpanch', 'matm', 'edist'].forEach(t => {
-        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
-        const btn = document.getElementById(`tab-${t}`);
-        btn.className = t === tab ? 'tab-btn px-4 py-2 text-sm font-semibold rounded-t-lg bg-slate-50 text-indigo-900 flex items-center gap-1.5 whitespace-nowrap' : 'tab-btn px-4 py-2 text-sm font-semibold rounded-t-lg text-blue-100 hover:bg-white/10 flex items-center gap-1.5 whitespace-nowrap';
-      });
-      document.getElementById('mainKpiRow').classList.toggle('hidden', tab === 'matm' || tab === 'edist');
-      renderActiveTabContent();
-    }
-
-    function exportFilteredExcel() {
-      const rows = filteredData.map(r => ({ District: r.district, Block: r.block, GP: r.gp, GP_Code: r.gpCode, CSC_ID: r.cscId, VLE: r.vleName, Service: r.serviceType, MoU: r.mouStatus, Phase: r.phase, Cum_Tx: r.cumTx, Cum_Amt: Math.round(r.cumAmt) }));
-      const ws = XLSX.utils.json_to_sheet(rows);
-      applyExcelCurrencyFormat(ws, [10], 1);
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, 'ADSK_Monitoring');
-      XLSX.writeFile(wb, `ADSK_Monitoring_Report_${new Date().toISOString().slice(0, 10)}.xlsx`);
-    }
-
-    (function bootPortal() {
+    window.addEventListener('DOMContentLoaded', () => {
       loadFromIDB((cachedJson) => {
-        if (cachedJson) { applyJsonPayload(cachedJson, true); setSyncStatus('LIVE', `Cached: ${rawData.length.toLocaleString('en-IN')} GPs (Auto-Sync 5 Min)`); }
-        syncDashboardData(false);
+        if (cachedJson && cachedJson.records) {
+          applyJsonPayload(cachedJson, true);
+          document.getElementById('lastSyncTime').textContent = 'Cached';
+          setSyncStatus('LIVE', `Cached: ${rawData.length.toLocaleString('en-IN')} GPs`);
+          setTimeout(() => syncDashboardData(false), 300);
+        } else {
+          syncDashboardData(false);
+        }
       });
       setInterval(() => syncDashboardData(false), AUTO_SYNC_MS);
-    })();
+    });
   </script>
 </body>
 </html>
